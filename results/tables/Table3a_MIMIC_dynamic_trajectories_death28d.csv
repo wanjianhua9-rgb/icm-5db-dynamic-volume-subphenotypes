@@ -1,0 +1,5 @@
+Trajectory,N,Pct,Events,Rate_pct,Adj_OR,CI_lo,CI_hi,P
+Persistently_NonCongested,20271,67.7,2177,10.74,1.0,1.0,1.0,
+Early_Resolved_S3,3577,11.9,672,18.79,1.19,1.069,1.324,0.0015
+New_Onset_S3,1595,5.3,412,25.83,2.554,2.236,2.918,0.0
+Persistent_S3,4513,15.1,1557,34.5,2.632,2.391,2.898,0.0

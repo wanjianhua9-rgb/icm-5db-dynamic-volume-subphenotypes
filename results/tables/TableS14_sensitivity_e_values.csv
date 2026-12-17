@@ -1,0 +1,7 @@
+Association,OR,CI_lo,CI_hi,E_value_Point,E_value_CI
+MIMIC-IV: S3 vs S0 (28-d Mortality),2.238,2.054,2.439,2.36,2.22
+eICU-CRD: S3 vs S0 (Hosp. Mortality),1.825,1.634,2.037,2.04,1.87
+MIMIC-IV: Persistent vs Early-Resolved S3,2.212,1.966,2.489,2.34,2.15
+eICU-CRD: Persistent vs Early-Resolved S3,1.573,1.427,1.733,1.82,1.68
+MIMIC-IV: Active Decongestion (< -0.5 L) in S3,0.461,0.409,0.52,2.31,2.12
+eICU-CRD: Active Decongestion (< -0.5 L) in S3,0.714,0.624,0.818,1.65,1.45

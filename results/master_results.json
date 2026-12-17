@@ -1,0 +1,1644 @@
+{
+  "cohorts": {
+    "mimic_n": 50255,
+    "mimic_los48_n": 30051,
+    "eicu_n": 95412,
+    "eicu_hospitals": 206,
+    "eicu_los48_n": 54541
+  },
+  "feature_coverage": {
+    "CVP": {
+      "mimic_pct": 25.6,
+      "eicu_pct": 16.9
+    },
+    "Natriuretic_Peptide": {
+      "mimic_pct": 5.4,
+      "eicu_pct": 14.2
+    },
+    "MAP": {
+      "mimic_pct": 99.5,
+      "eicu_pct": 98.5
+    },
+    "Lactate": {
+      "mimic_pct": 65.8,
+      "eicu_pct": 38.5
+    },
+    "Creatinine": {
+      "mimic_pct": 99.7,
+      "eicu_pct": 97.5
+    },
+    "BUN_Cr_Ratio": {
+      "mimic_pct": 98.7,
+      "eicu_pct": 97.1
+    },
+    "Hematocrit": {
+      "mimic_pct": 98.7,
+      "eicu_pct": 97.5
+    },
+    "Albumin": {
+      "mimic_pct": 35.7,
+      "eicu_pct": 68.4
+    },
+    "Urine_Output": {
+      "mimic_pct": 93.6,
+      "eicu_pct": 85.8
+    },
+    "Net_Fluid_Balance": {
+      "mimic_pct": 93.5,
+      "eicu_pct": 84.7
+    }
+  },
+  "model_selection": [
+    {
+      "K": 2,
+      "log_likelihood": -489659.7,
+      "BIC": 979763.2,
+      "AIC": 979401.4,
+      "norm_entropy": 0.625,
+      "avg_max_post_prob": 0.892,
+      "min_cluster_pct": 32.9,
+      "bootstrap_ari_5x80pct": null
+    },
+    {
+      "K": 3,
+      "log_likelihood": -483784.7,
+      "BIC": 968240.4,
+      "AIC": 967693.3,
+      "norm_entropy": 0.598,
+      "avg_max_post_prob": 0.818,
+      "min_cluster_pct": 23.5,
+      "bootstrap_ari_5x80pct": 0.686
+    },
+    {
+      "K": 4,
+      "log_likelihood": -479491.3,
+      "BIC": 959881.1,
+      "AIC": 959148.7,
+      "norm_entropy": 0.638,
+      "avg_max_post_prob": 0.8,
+      "min_cluster_pct": 13.3,
+      "bootstrap_ari_5x80pct": 0.732
+    },
+    {
+      "K": 5,
+      "log_likelihood": -477557.0,
+      "BIC": 956239.7,
+      "AIC": 955321.9,
+      "norm_entropy": 0.655,
+      "avg_max_post_prob": 0.786,
+      "min_cluster_pct": 6.9,
+      "bootstrap_ari_5x80pct": 0.61
+    },
+    {
+      "K": 6,
+      "log_likelihood": -476358.2,
+      "BIC": 954069.6,
+      "AIC": 952966.4,
+      "norm_entropy": 0.608,
+      "avg_max_post_prob": 0.724,
+      "min_cluster_pct": 7.6,
+      "bootstrap_ari_5x80pct": null
+    }
+  ],
+  "external_validation_agreement": {
+    "eicu_proj_avg_post_prob": 0.798,
+    "ari_projected_vs_denovo": 0.332,
+    "centroid_cosine_sim_s0_s3": [
+      0.982,
+      0.988,
+      0.974,
+      0.934
+    ],
+    "mimic_centroids_z": {
+      "S0": {
+        "CVP": -0.198,
+        "Natriuretic_Peptide": -0.609,
+        "MAP": 0.598,
+        "Lactate": -0.148,
+        "Creatinine": -0.267,
+        "BUN_Cr_Ratio": -0.251,
+        "Hematocrit": 0.692,
+        "Albumin": 0.797,
+        "Urine_Output": -0.227,
+        "Net_Fluid_Balance": -0.223
+      },
+      "S1": {
+        "CVP": -0.463,
+        "Natriuretic_Peptide": 0.008,
+        "MAP": 0.32,
+        "Lactate": -0.129,
+        "Creatinine": -0.401,
+        "BUN_Cr_Ratio": -0.239,
+        "Hematocrit": 0.026,
+        "Albumin": 0.205,
+        "Urine_Output": 1.356,
+        "Net_Fluid_Balance": -1.021
+      },
+      "S2": {
+        "CVP": -0.157,
+        "Natriuretic_Peptide": -0.115,
+        "MAP": -0.524,
+        "Lactate": -0.407,
+        "Creatinine": -0.296,
+        "BUN_Cr_Ratio": 0.24,
+        "Hematocrit": -0.445,
+        "Albumin": -0.311,
+        "Urine_Output": -0.138,
+        "Net_Fluid_Balance": 0.15
+      },
+      "S3": {
+        "CVP": 0.567,
+        "Natriuretic_Peptide": 0.528,
+        "MAP": -0.256,
+        "Lactate": 0.636,
+        "Creatinine": 0.92,
+        "BUN_Cr_Ratio": 0.138,
+        "Hematocrit": -0.29,
+        "Albumin": -0.49,
+        "Urine_Output": -0.329,
+        "Net_Fluid_Balance": 0.661
+      }
+    },
+    "eicu_proj_centroids_z": {
+      "S0": {
+        "CVP": -0.098,
+        "Natriuretic_Peptide": -0.424,
+        "MAP": 0.585,
+        "Lactate": -0.081,
+        "Creatinine": -0.349,
+        "BUN_Cr_Ratio": -0.16,
+        "Hematocrit": 0.774,
+        "Albumin": 0.791,
+        "Urine_Output": -0.282,
+        "Net_Fluid_Balance": -0.251
+      },
+      "S1": {
+        "CVP": -0.393,
+        "Natriuretic_Peptide": 0.179,
+        "MAP": 0.321,
+        "Lactate": -0.128,
+        "Creatinine": -0.45,
+        "BUN_Cr_Ratio": -0.096,
+        "Hematocrit": -0.052,
+        "Albumin": 0.097,
+        "Urine_Output": 1.477,
+        "Net_Fluid_Balance": -1.016
+      },
+      "S2": {
+        "CVP": -0.18,
+        "Natriuretic_Peptide": -0.038,
+        "MAP": -0.558,
+        "Lactate": -0.408,
+        "Creatinine": -0.307,
+        "BUN_Cr_Ratio": 0.385,
+        "Hematocrit": -0.501,
+        "Albumin": -0.455,
+        "Urine_Output": -0.168,
+        "Net_Fluid_Balance": 0.0
+      },
+      "S3": {
+        "CVP": 0.376,
+        "Natriuretic_Peptide": 0.418,
+        "MAP": -0.211,
+        "Lactate": 0.496,
+        "Creatinine": 1.143,
+        "BUN_Cr_Ratio": -0.263,
+        "Hematocrit": -0.387,
+        "Albumin": -0.451,
+        "Urine_Output": -0.078,
+        "Net_Fluid_Balance": 0.854
+      }
+    }
+  },
+  "table1_mimic": [
+    {
+      "Subtype": "S0",
+      "N": 15573,
+      "Pct": 31.0,
+      "Age_med_IQR": "64.0 (52.0-74.0)",
+      "Male_pct": 63.8,
+      "CVICU_pct": 16.0,
+      "Sepsis_pct": 5.1,
+      "CHF_pct": 15.7,
+      "CKD_pct": 7.6,
+      "CVP_obs_pct": 14.9,
+      "CVP_med_IQR": "9.0 (7.0-11.5)",
+      "NTproBNP_med_IQR": "1001.5 (271.2-2735.8)",
+      "MAP_med_IQR": "85.0 (78.0-92.0)",
+      "Lactate_med_IQR": "1.6 (1.2-2.3)",
+      "Creat_med_IQR": "0.9 (0.7-1.1)",
+      "BUN_Cr_med_IQR": "17.0 (13.3-21.2)",
+      "Hct_med_IQR": "38.9 (35.7-42.0)",
+      "Albumin_med_IQR": "3.9 (3.6-4.2)",
+      "UO_mlkgh_med_IQR": "0.77 (0.52-1.06)",
+      "FB_mlkg_med_IQR": "-0.0 (-9.6-9.9)",
+      "CXR_Edema_pct": 23.5,
+      "Vasopressor_pct": 18.7,
+      "IMV_pct": 27.1,
+      "AKI_7d_pct": 21.1,
+      "RRT_7d_pct": 0.2,
+      "ICU_LOS_ge7d_pct": 12.7,
+      "Hosp_Death_pct": 5.5,
+      "Death_28d_pct": 7.4
+    },
+    {
+      "Subtype": "S1",
+      "N": 6678,
+      "Pct": 13.3,
+      "Age_med_IQR": "60.0 (46.0-72.0)",
+      "Male_pct": 47.1,
+      "CVICU_pct": 13.5,
+      "Sepsis_pct": 8.8,
+      "CHF_pct": 22.2,
+      "CKD_pct": 7.3,
+      "CVP_obs_pct": 16.2,
+      "CVP_med_IQR": "8.0 (6.0-10.0)",
+      "NTproBNP_med_IQR": "2794.0 (996.0-6499.5)",
+      "MAP_med_IQR": "81.0 (74.0-89.0)",
+      "Lactate_med_IQR": "1.6 (1.1-2.4)",
+      "Creat_med_IQR": "0.8 (0.6-1.0)",
+      "BUN_Cr_med_IQR": "16.7 (12.5-22.9)",
+      "Hct_med_IQR": "33.8 (29.5-37.9)",
+      "Albumin_med_IQR": "3.4 (3.0-3.9)",
+      "UO_mlkgh_med_IQR": "1.92 (1.58-2.39)",
+      "FB_mlkg_med_IQR": "-26.3 (-37.8--14.0)",
+      "CXR_Edema_pct": 32.0,
+      "Vasopressor_pct": 21.8,
+      "IMV_pct": 25.9,
+      "AKI_7d_pct": 24.3,
+      "RRT_7d_pct": 0.1,
+      "ICU_LOS_ge7d_pct": 10.0,
+      "Hosp_Death_pct": 6.2,
+      "Death_28d_pct": 8.0
+    },
+    {
+      "Subtype": "S2",
+      "N": 16666,
+      "Pct": 33.2,
+      "Age_med_IQR": "70.0 (60.0-79.0)",
+      "Male_pct": 53.7,
+      "CVICU_pct": 34.5,
+      "Sepsis_pct": 14.9,
+      "CHF_pct": 24.0,
+      "CKD_pct": 12.8,
+      "CVP_obs_pct": 37.4,
+      "CVP_med_IQR": "9.0 (7.0-12.0)",
+      "NTproBNP_med_IQR": "2286.0 (895.0-5214.0)",
+      "MAP_med_IQR": "72.0 (68.0-76.0)",
+      "Lactate_med_IQR": "1.4 (1.1-1.8)",
+      "Creat_med_IQR": "0.9 (0.7-1.1)",
+      "BUN_Cr_med_IQR": "20.9 (16.0-27.5)",
+      "Hct_med_IQR": "30.2 (26.5-33.8)",
+      "Albumin_med_IQR": "3.0 (2.6-3.4)",
+      "UO_mlkgh_med_IQR": "0.80 (0.55-1.11)",
+      "FB_mlkg_med_IQR": "12.0 (-1.4-26.1)",
+      "CXR_Edema_pct": 32.0,
+      "Vasopressor_pct": 45.3,
+      "IMV_pct": 47.1,
+      "AKI_7d_pct": 36.1,
+      "RRT_7d_pct": 0.7,
+      "ICU_LOS_ge7d_pct": 11.3,
+      "Hosp_Death_pct": 8.2,
+      "Death_28d_pct": 11.1
+    },
+    {
+      "Subtype": "S3",
+      "N": 11338,
+      "Pct": 22.6,
+      "Age_med_IQR": "69.0 (57.0-80.0)",
+      "Male_pct": 57.8,
+      "CVICU_pct": 10.9,
+      "Sepsis_pct": 35.2,
+      "CHF_pct": 32.7,
+      "CKD_pct": 34.9,
+      "CVP_obs_pct": 28.4,
+      "CVP_med_IQR": "12.0 (9.0-16.0)",
+      "NTproBNP_med_IQR": "7056.5 (2483.5-17938.0)",
+      "MAP_med_IQR": "74.0 (68.0-82.0)",
+      "Lactate_med_IQR": "2.7 (1.6-4.3)",
+      "Creat_med_IQR": "1.7 (1.1-2.5)",
+      "BUN_Cr_med_IQR": "19.7 (14.4-27.5)",
+      "Hct_med_IQR": "31.2 (26.4-36.4)",
+      "Albumin_med_IQR": "2.9 (2.5-3.4)",
+      "UO_mlkgh_med_IQR": "0.63 (0.33-1.09)",
+      "FB_mlkg_med_IQR": "26.1 (-0.4-58.7)",
+      "CXR_Edema_pct": 41.2,
+      "Vasopressor_pct": 48.2,
+      "IMV_pct": 40.6,
+      "AKI_7d_pct": 59.1,
+      "RRT_7d_pct": 8.5,
+      "ICU_LOS_ge7d_pct": 22.1,
+      "Hosp_Death_pct": 23.4,
+      "Death_28d_pct": 27.5
+    }
+  ],
+  "table2_eicu": [
+    {
+      "Subtype": "S0",
+      "N": 32181,
+      "Pct": 33.7,
+      "Age_med_IQR": "62.0 (50.0-74.0)",
+      "Male_pct": 60.9,
+      "CardiacICU_pct": 22.5,
+      "Sepsis_pct": 4.9,
+      "APACHE_IV_med_IQR": "43.0 (32.0-56.0)",
+      "CVP_obs_pct": 6.9,
+      "CVP_med_IQR": "10.0 (7.0-13.0)",
+      "PADP_med_IQR": "17.0 (14.0-20.0)",
+      "BNP_med_IQR": "246.0 (78.0-774.5)",
+      "MAP_med_IQR": "88.0 (80.0-97.0)",
+      "Lactate_med_IQR": "1.8 (1.2-2.6)",
+      "Creat_med_IQR": "0.9 (0.8-1.1)",
+      "BUN_Cr_med_IQR": "16.5 (13.0-20.7)",
+      "Hct_med_IQR": "39.8 (36.8-42.9)",
+      "Albumin_med_IQR": "3.7 (3.4-4.0)",
+      "Out_mlkgh_med_IQR": "0.86 (0.45-1.42)",
+      "FB_mlkg_med_IQR": "-9.3 (-20.2-3.8)",
+      "PF_ratio_med_IQR": "187.5 (117.0-290.0)",
+      "Vasopressor_pct": 4.4,
+      "IMV_pct": 21.8,
+      "ICU_LOS_ge7d_pct": 7.3,
+      "Hosp_Death_pct": 4.2
+    },
+    {
+      "Subtype": "S1",
+      "N": 10141,
+      "Pct": 10.6,
+      "Age_med_IQR": "61.0 (49.0-74.0)",
+      "Male_pct": 49.3,
+      "CardiacICU_pct": 24.7,
+      "Sepsis_pct": 9.8,
+      "APACHE_IV_med_IQR": "48.0 (36.0-63.0)",
+      "CVP_obs_pct": 15.5,
+      "CVP_med_IQR": "9.0 (6.0-11.0)",
+      "PADP_med_IQR": "15.0 (13.0-18.0)",
+      "BNP_med_IQR": "759.5 (247.5-2388.5)",
+      "MAP_med_IQR": "85.0 (75.5-94.0)",
+      "Lactate_med_IQR": "1.7 (1.1-2.7)",
+      "Creat_med_IQR": "0.8 (0.7-1.1)",
+      "BUN_Cr_med_IQR": "16.7 (12.5-22.7)",
+      "Hct_med_IQR": "34.3 (29.8-38.5)",
+      "Albumin_med_IQR": "3.2 (2.8-3.6)",
+      "Out_mlkgh_med_IQR": "3.58 (2.62-5.12)",
+      "FB_mlkg_med_IQR": "-49.4 (-66.8--28.4)",
+      "PF_ratio_med_IQR": "176.2 (104.6-277.5)",
+      "Vasopressor_pct": 14.1,
+      "IMV_pct": 30.4,
+      "ICU_LOS_ge7d_pct": 9.7,
+      "Hosp_Death_pct": 5.9
+    },
+    {
+      "Subtype": "S2",
+      "N": 31124,
+      "Pct": 32.6,
+      "Age_med_IQR": "70.0 (58.0-79.0)",
+      "Male_pct": 48.3,
+      "CardiacICU_pct": 24.7,
+      "Sepsis_pct": 15.5,
+      "APACHE_IV_med_IQR": "57.0 (45.0-72.0)",
+      "CVP_obs_pct": 22.1,
+      "CVP_med_IQR": "10.0 (7.0-12.0)",
+      "PADP_med_IQR": "16.0 (13.0-19.0)",
+      "BNP_med_IQR": "484.6 (175.3-1434.5)",
+      "MAP_med_IQR": "73.0 (68.0-79.0)",
+      "Lactate_med_IQR": "1.5 (1.1-2.0)",
+      "Creat_med_IQR": "0.9 (0.7-1.3)",
+      "BUN_Cr_med_IQR": "20.8 (15.8-27.7)",
+      "Hct_med_IQR": "31.2 (27.5-34.9)",
+      "Albumin_med_IQR": "2.8 (2.4-3.2)",
+      "Out_mlkgh_med_IQR": "0.95 (0.50-1.61)",
+      "FB_mlkg_med_IQR": "-2.5 (-16.7-27.4)",
+      "PF_ratio_med_IQR": "158.0 (98.8-245.0)",
+      "Vasopressor_pct": 15.4,
+      "IMV_pct": 32.3,
+      "ICU_LOS_ge7d_pct": 11.1,
+      "Hosp_Death_pct": 9.3
+    },
+    {
+      "Subtype": "S3",
+      "N": 21966,
+      "Pct": 23.0,
+      "Age_med_IQR": "67.0 (56.0-77.0)",
+      "Male_pct": 55.7,
+      "CardiacICU_pct": 22.4,
+      "Sepsis_pct": 24.2,
+      "APACHE_IV_med_IQR": "69.0 (54.0-89.0)",
+      "CVP_obs_pct": 25.1,
+      "CVP_med_IQR": "12.0 (8.0-16.0)",
+      "PADP_med_IQR": "17.0 (14.0-22.0)",
+      "BNP_med_IQR": "1079.5 (330.0-3624.8)",
+      "MAP_med_IQR": "75.5 (68.0-87.0)",
+      "Lactate_med_IQR": "2.5 (1.4-4.4)",
+      "Creat_med_IQR": "2.4 (1.2-4.0)",
+      "BUN_Cr_med_IQR": "16.0 (10.7-22.6)",
+      "Hct_med_IQR": "31.5 (27.0-36.5)",
+      "Albumin_med_IQR": "2.8 (2.3-3.3)",
+      "Out_mlkgh_med_IQR": "0.90 (0.22-2.23)",
+      "FB_mlkg_med_IQR": "29.3 (-5.0-109.8)",
+      "PF_ratio_med_IQR": "150.0 (86.2-244.0)",
+      "Vasopressor_pct": 24.9,
+      "IMV_pct": 34.2,
+      "ICU_LOS_ge7d_pct": 15.3,
+      "Hosp_Death_pct": 17.9
+    }
+  ],
+  "missingness_sensitivity": {
+    "cvp_stratified": [
+      {
+        "Analysis": "MIMIC-IV_CVP_Observed",
+        "N": 12856,
+        "S0_mort_pct": 2.8,
+        "S1_mort_pct": 4.7,
+        "S2_mort_pct": 3.4,
+        "S3_mort_pct": 27.5,
+        "S3_vs_S0_ratio": 9.82
+      },
+      {
+        "Analysis": "MIMIC-IV_CVP_Unobserved",
+        "N": 37399,
+        "S0_mort_pct": 8.2,
+        "S1_mort_pct": 8.7,
+        "S2_mort_pct": 15.7,
+        "S3_mort_pct": 27.5,
+        "S3_vs_S0_ratio": 3.35
+      },
+      {
+        "Analysis": "eICU-CRD_CVP_Observed",
+        "N": 16164,
+        "S0_mort_pct": 8.9,
+        "S1_mort_pct": 8.5,
+        "S2_mort_pct": 9.3,
+        "S3_mort_pct": 25.7,
+        "S3_vs_S0_ratio": 2.89
+      },
+      {
+        "Analysis": "eICU-CRD_CVP_Unobserved",
+        "N": 79248,
+        "S0_mort_pct": 3.9,
+        "S1_mort_pct": 5.4,
+        "S2_mort_pct": 9.2,
+        "S3_mort_pct": 15.3,
+        "S3_vs_S0_ratio": 3.92
+      }
+    ],
+    "core6_vs_full10_ari": 0.667,
+    "mimic_or_base": {
+      "S1_vs_S0": {
+        "or": 1.081,
+        "ci_lo": 0.968,
+        "ci_hi": 1.208,
+        "p": 0.1663
+      },
+      "S2_vs_S0": {
+        "or": 1.244,
+        "ci_lo": 1.144,
+        "ci_hi": 1.352,
+        "p": 0.0
+      },
+      "S3_vs_S0": {
+        "or": 2.238,
+        "ci_lo": 2.054,
+        "ci_hi": 2.439,
+        "p": 0.0
+      }
+    },
+    "mimic_or_miss_adj": {
+      "S1_vs_S0": {
+        "or": 1.069,
+        "ci_lo": 0.956,
+        "ci_hi": 1.194,
+        "p": 0.2413
+      },
+      "S2_vs_S0": {
+        "or": 1.234,
+        "ci_lo": 1.136,
+        "ci_hi": 1.342,
+        "p": 0.0
+      },
+      "S3_vs_S0": {
+        "or": 2.274,
+        "ci_lo": 2.086,
+        "ci_hi": 2.479,
+        "p": 0.0
+      }
+    },
+    "eicu_or_base": {
+      "S1_vs_S0": {
+        "or": 1.061,
+        "ci_lo": 0.945,
+        "ci_hi": 1.192,
+        "p": 0.3125
+      },
+      "S2_vs_S0": {
+        "or": 1.316,
+        "ci_lo": 1.195,
+        "ci_hi": 1.449,
+        "p": 0.0
+      },
+      "S3_vs_S0": {
+        "or": 1.825,
+        "ci_lo": 1.634,
+        "ci_hi": 2.037,
+        "p": 0.0
+      }
+    },
+    "eicu_or_miss_adj": {
+      "S1_vs_S0": {
+        "or": 1.066,
+        "ci_lo": 0.95,
+        "ci_hi": 1.196,
+        "p": 0.2802
+      },
+      "S2_vs_S0": {
+        "or": 1.338,
+        "ci_lo": 1.219,
+        "ci_hi": 1.469,
+        "p": 0.0
+      },
+      "S3_vs_S0": {
+        "or": 1.839,
+        "ci_lo": 1.65,
+        "ci_hi": 2.051,
+        "p": 0.0
+      }
+    }
+  },
+  "dynamic_trajectories": {
+    "mimic_death28d": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 20271,
+        "Pct": 67.7,
+        "Events": 2177,
+        "Rate_pct": 10.74,
+        "Adj_OR": 1.0,
+        "CI_lo": 1.0,
+        "CI_hi": 1.0,
+        "P": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 3577,
+        "Pct": 11.9,
+        "Events": 672,
+        "Rate_pct": 18.79,
+        "Adj_OR": 1.19,
+        "CI_lo": 1.069,
+        "CI_hi": 1.324,
+        "P": 0.0015
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 1595,
+        "Pct": 5.3,
+        "Events": 412,
+        "Rate_pct": 25.83,
+        "Adj_OR": 2.554,
+        "CI_lo": 2.236,
+        "CI_hi": 2.918,
+        "P": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 4513,
+        "Pct": 15.1,
+        "Events": 1557,
+        "Rate_pct": 34.5,
+        "Adj_OR": 2.632,
+        "CI_lo": 2.391,
+        "CI_hi": 2.898,
+        "P": 0.0
+      }
+    ],
+    "mimic_pers_vs_res_death28d": {
+      "or": 2.212,
+      "ci_lo": 1.966,
+      "ci_hi": 2.489,
+      "p": 0.0
+    },
+    "mimic_aki24_7d": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 20271,
+        "Pct": 67.7,
+        "Events": 4102,
+        "Rate_pct": 20.24,
+        "Adj_OR": 1.0,
+        "CI_lo": 1.0,
+        "CI_hi": 1.0,
+        "P": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 3577,
+        "Pct": 11.9,
+        "Events": 743,
+        "Rate_pct": 20.77,
+        "Adj_OR": 0.909,
+        "CI_lo": 0.827,
+        "CI_hi": 0.999,
+        "P": 0.0466
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 1595,
+        "Pct": 5.3,
+        "Events": 487,
+        "Rate_pct": 30.53,
+        "Adj_OR": 1.16,
+        "CI_lo": 1.026,
+        "CI_hi": 1.311,
+        "P": 0.0175
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 4513,
+        "Pct": 15.1,
+        "Events": 1140,
+        "Rate_pct": 25.26,
+        "Adj_OR": 0.883,
+        "CI_lo": 0.803,
+        "CI_hi": 0.97,
+        "P": 0.0093
+      }
+    ],
+    "mimic_pers_vs_res_aki": {
+      "or": 0.971,
+      "ci_lo": 0.867,
+      "ci_hi": 1.088,
+      "p": 0.6145
+    },
+    "eicu_hosp_death": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 35970,
+        "Pct": 66.8,
+        "Events": 3109,
+        "Rate_pct": 8.64,
+        "Adj_OR": 1.0,
+        "CI_lo": 1.0,
+        "CI_hi": 1.0,
+        "P": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 5495,
+        "Pct": 10.2,
+        "Events": 756,
+        "Rate_pct": 13.76,
+        "Adj_OR": 1.041,
+        "CI_lo": 0.944,
+        "CI_hi": 1.147,
+        "P": 0.42
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 3451,
+        "Pct": 6.4,
+        "Events": 601,
+        "Rate_pct": 17.42,
+        "Adj_OR": 1.653,
+        "CI_lo": 1.447,
+        "CI_hi": 1.889,
+        "P": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 8958,
+        "Pct": 16.6,
+        "Events": 1931,
+        "Rate_pct": 21.56,
+        "Adj_OR": 1.637,
+        "CI_lo": 1.5,
+        "CI_hi": 1.786,
+        "P": 0.0
+      }
+    ],
+    "eicu_pers_vs_res_death": {
+      "or": 1.573,
+      "ci_lo": 1.427,
+      "ci_hi": 1.733,
+      "p": 0.0
+    },
+    "eicu_icu_los7d": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 35970,
+        "Pct": 66.8,
+        "Events": 5867,
+        "Rate_pct": 16.31,
+        "Adj_OR": 1.0,
+        "CI_lo": 1.0,
+        "CI_hi": 1.0,
+        "P": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 5495,
+        "Pct": 10.2,
+        "Events": 1088,
+        "Rate_pct": 19.8,
+        "Adj_OR": 1.031,
+        "CI_lo": 0.945,
+        "CI_hi": 1.125,
+        "P": 0.497
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 3451,
+        "Pct": 6.4,
+        "Events": 904,
+        "Rate_pct": 26.2,
+        "Adj_OR": 1.567,
+        "CI_lo": 1.422,
+        "CI_hi": 1.727,
+        "P": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 8958,
+        "Pct": 16.6,
+        "Events": 2253,
+        "Rate_pct": 25.15,
+        "Adj_OR": 1.345,
+        "CI_lo": 1.243,
+        "CI_hi": 1.455,
+        "P": 0.0
+      }
+    ],
+    "eicu_pers_vs_res_los7d": {
+      "or": 1.305,
+      "ci_lo": 1.183,
+      "ci_hi": 1.439,
+      "p": 0.0
+    },
+    "incremental_mimic": {
+      "M1_Baseline_AUROC": 0.7588,
+      "M1_Brier": 0.1189,
+      "M2_PlusD1_AUROC": 0.7636,
+      "M2_Brier": 0.1182,
+      "M2_vs_M1_NRI": 0.337,
+      "M3_PlusD1D2_AUROC": 0.7734,
+      "M3_Brier": 0.1159,
+      "M3_vs_M1_NRI": 0.356,
+      "M3_vs_M2_NRI": 0.3173
+    },
+    "incremental_eicu": {
+      "M1_Baseline_AUROC": 0.7605,
+      "M1_Brier": 0.0932,
+      "M2_PlusD1_AUROC": 0.7641,
+      "M2_Brier": 0.0931,
+      "M2_vs_M1_NRI": 0.2154,
+      "M3_PlusD1D2_AUROC": 0.7676,
+      "M3_Brier": 0.0926,
+      "M3_vs_M1_NRI": 0.2567,
+      "M3_vs_M2_NRI": 0.2436
+    }
+  },
+  "fluid_hte": {
+    "mimic_cont_death28d": {
+      "n": 29876,
+      "events": 4800,
+      "or_s0": {
+        "or": 1.483,
+        "ci_lo": 1.391,
+        "ci_hi": 1.581,
+        "p": 0.0
+      },
+      "or_s1": {
+        "or": 1.532,
+        "ci_lo": 1.389,
+        "ci_hi": 1.69,
+        "p": 0.0
+      },
+      "or_s2": {
+        "or": 1.332,
+        "ci_lo": 1.276,
+        "ci_hi": 1.389,
+        "p": 0.0
+      },
+      "or_s3": {
+        "or": 1.26,
+        "ci_lo": 1.224,
+        "ci_hi": 1.296,
+        "p": 0.0
+      },
+      "ror_s1_vs_s0": {
+        "or": 1.033,
+        "ci_lo": 0.919,
+        "ci_hi": 1.161,
+        "p": 0.5848
+      },
+      "ror_s2_vs_s0": {
+        "or": 0.898,
+        "ci_lo": 0.832,
+        "ci_hi": 0.969,
+        "p": 0.0056
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.85,
+        "ci_lo": 0.792,
+        "ci_hi": 0.911,
+        "p": 0.0
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 10.41,
+          "risk_at_1_pct": 14.44,
+          "ard_pct": 4.02,
+          "ard_ci_lo": 3.24,
+          "ard_ci_hi": 4.81
+        },
+        "S1": {
+          "risk_at_0_pct": 13.63,
+          "risk_at_1_pct": 18.96,
+          "ard_pct": 5.33,
+          "ard_ci_lo": 3.75,
+          "ard_ci_hi": 6.91
+        },
+        "S2": {
+          "risk_at_0_pct": 14.81,
+          "risk_at_1_pct": 18.39,
+          "ard_pct": 3.59,
+          "ard_ci_lo": 2.99,
+          "ard_ci_hi": 4.18
+        },
+        "S3": {
+          "risk_at_0_pct": 25.94,
+          "risk_at_1_pct": 30.06,
+          "ard_pct": 4.12,
+          "ard_ci_lo": 3.6,
+          "ard_ci_hi": 4.64
+        }
+      }
+    },
+    "mimic_cont_aki24_7d": {
+      "n": 29876,
+      "events": 6444,
+      "or_s0": {
+        "or": 1.057,
+        "ci_lo": 1.005,
+        "ci_hi": 1.112,
+        "p": 0.0322
+      },
+      "or_s1": {
+        "or": 1.028,
+        "ci_lo": 0.958,
+        "ci_hi": 1.104,
+        "p": 0.4419
+      },
+      "or_s2": {
+        "or": 1.016,
+        "ci_lo": 0.979,
+        "ci_hi": 1.054,
+        "p": 0.4141
+      },
+      "or_s3": {
+        "or": 0.967,
+        "ci_lo": 0.941,
+        "ci_hi": 0.994,
+        "p": 0.0184
+      },
+      "ror_s1_vs_s0": {
+        "or": 0.973,
+        "ci_lo": 0.892,
+        "ci_hi": 1.061,
+        "p": 0.5361
+      },
+      "ror_s2_vs_s0": {
+        "or": 0.961,
+        "ci_lo": 0.904,
+        "ci_hi": 1.022,
+        "p": 0.2047
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.915,
+        "ci_lo": 0.865,
+        "ci_hi": 0.969,
+        "p": 0.0024
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 17.65,
+          "risk_at_1_pct": 18.43,
+          "ard_pct": 0.78,
+          "ard_ci_lo": 0.04,
+          "ard_ci_hi": 1.53
+        },
+        "S1": {
+          "risk_at_0_pct": 19.96,
+          "risk_at_1_pct": 20.39,
+          "ard_pct": 0.43,
+          "ard_ci_lo": -0.69,
+          "ard_ci_hi": 1.55
+        },
+        "S2": {
+          "risk_at_0_pct": 25.03,
+          "risk_at_1_pct": 25.31,
+          "ard_pct": 0.28,
+          "ard_ci_lo": -0.39,
+          "ard_ci_hi": 0.94
+        },
+        "S3": {
+          "risk_at_0_pct": 23.38,
+          "risk_at_1_pct": 22.82,
+          "ard_pct": -0.56,
+          "ard_ci_lo": -1.02,
+          "ard_ci_hi": -0.1
+        }
+      }
+    },
+    "eicu_cont_hosp_death": {
+      "n": 43134,
+      "events": 4862,
+      "or_s0": {
+        "or": 1.063,
+        "ci_lo": 1.034,
+        "ci_hi": 1.094,
+        "p": 0.0
+      },
+      "or_s1": {
+        "or": 1.02,
+        "ci_lo": 0.979,
+        "ci_hi": 1.061,
+        "p": 0.3458
+      },
+      "or_s2": {
+        "or": 1.037,
+        "ci_lo": 1.017,
+        "ci_hi": 1.058,
+        "p": 0.0002
+      },
+      "or_s3": {
+        "or": 1.029,
+        "ci_lo": 1.013,
+        "ci_hi": 1.046,
+        "p": 0.0004
+      },
+      "ror_s1_vs_s0": {
+        "or": 0.959,
+        "ci_lo": 0.918,
+        "ci_hi": 1.002,
+        "p": 0.0607
+      },
+      "ror_s2_vs_s0": {
+        "or": 0.976,
+        "ci_lo": 0.948,
+        "ci_hi": 1.004,
+        "p": 0.0937
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.968,
+        "ci_lo": 0.94,
+        "ci_hi": 0.996,
+        "p": 0.0258
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 6.44,
+          "risk_at_1_pct": 6.8,
+          "ard_pct": 0.36,
+          "ard_ci_lo": 0.18,
+          "ard_ci_hi": 0.54
+        },
+        "S1": {
+          "risk_at_0_pct": 7.68,
+          "risk_at_1_pct": 7.81,
+          "ard_pct": 0.13,
+          "ard_ci_lo": -0.14,
+          "ard_ci_hi": 0.4
+        },
+        "S2": {
+          "risk_at_0_pct": 11.9,
+          "risk_at_1_pct": 12.26,
+          "ard_pct": 0.36,
+          "ard_ci_lo": 0.17,
+          "ard_ci_hi": 0.55
+        },
+        "S3": {
+          "risk_at_0_pct": 17.16,
+          "risk_at_1_pct": 17.51,
+          "ard_pct": 0.35,
+          "ard_ci_lo": 0.16,
+          "ard_ci_hi": 0.55
+        }
+      }
+    },
+    "mimic_negbal_death28d": {
+      "n": 29876,
+      "events": 4800,
+      "or_s0": {
+        "or": 0.452,
+        "ci_lo": 0.388,
+        "ci_hi": 0.527,
+        "p": 0.0
+      },
+      "or_s1": {
+        "or": 0.45,
+        "ci_lo": 0.358,
+        "ci_hi": 0.565,
+        "p": 0.0
+      },
+      "or_s2": {
+        "or": 0.456,
+        "ci_lo": 0.401,
+        "ci_hi": 0.519,
+        "p": 0.0
+      },
+      "or_s3": {
+        "or": 0.461,
+        "ci_lo": 0.409,
+        "ci_hi": 0.52,
+        "p": 0.0
+      },
+      "ror_s1_vs_s0": {
+        "or": 0.994,
+        "ci_lo": 0.755,
+        "ci_hi": 1.309,
+        "p": 0.9681
+      },
+      "ror_s2_vs_s0": {
+        "or": 1.008,
+        "ci_lo": 0.826,
+        "ci_hi": 1.231,
+        "p": 0.9337
+      },
+      "ror_s3_vs_s0": {
+        "or": 1.02,
+        "ci_lo": 0.84,
+        "ci_hi": 1.238,
+        "p": 0.8429
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 12.62,
+          "risk_at_1_pct": 6.34,
+          "ard_pct": -6.28,
+          "ard_ci_lo": -7.45,
+          "ard_ci_hi": -5.11
+        },
+        "S1": {
+          "risk_at_0_pct": 15.86,
+          "risk_at_1_pct": 8.18,
+          "ard_pct": -7.68,
+          "ard_ci_lo": -10.06,
+          "ard_ci_hi": -5.3
+        },
+        "S2": {
+          "risk_at_0_pct": 18.35,
+          "risk_at_1_pct": 9.87,
+          "ard_pct": -8.48,
+          "ard_ci_lo": -9.85,
+          "ard_ci_hi": -7.12
+        },
+        "S3": {
+          "risk_at_0_pct": 32.33,
+          "risk_at_1_pct": 19.39,
+          "ard_pct": -12.94,
+          "ard_ci_lo": -14.84,
+          "ard_ci_hi": -11.04
+        }
+      }
+    },
+    "eicu_negbal_hosp_death": {
+      "n": 43134,
+      "events": 4862,
+      "or_s0": {
+        "or": 0.723,
+        "ci_lo": 0.617,
+        "ci_hi": 0.848,
+        "p": 0.0001
+      },
+      "or_s1": {
+        "or": 0.97,
+        "ci_lo": 0.754,
+        "ci_hi": 1.247,
+        "p": 0.813
+      },
+      "or_s2": {
+        "or": 0.799,
+        "ci_lo": 0.706,
+        "ci_hi": 0.905,
+        "p": 0.0004
+      },
+      "or_s3": {
+        "or": 0.714,
+        "ci_lo": 0.624,
+        "ci_hi": 0.818,
+        "p": 0.0
+      },
+      "ror_s1_vs_s0": {
+        "or": 1.341,
+        "ci_lo": 1.008,
+        "ci_hi": 1.785,
+        "p": 0.0441
+      },
+      "ror_s2_vs_s0": {
+        "or": 1.105,
+        "ci_lo": 0.921,
+        "ci_hi": 1.327,
+        "p": 0.2832
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.987,
+        "ci_lo": 0.796,
+        "ci_hi": 1.225,
+        "p": 0.9071
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 7.43,
+          "risk_at_1_pct": 5.59,
+          "ard_pct": -1.84,
+          "ard_ci_lo": -2.79,
+          "ard_ci_hi": -0.89
+        },
+        "S1": {
+          "risk_at_0_pct": 7.75,
+          "risk_at_1_pct": 7.55,
+          "ard_pct": -0.2,
+          "ard_ci_lo": -1.86,
+          "ard_ci_hi": 1.46
+        },
+        "S2": {
+          "risk_at_0_pct": 13.09,
+          "risk_at_1_pct": 10.93,
+          "ard_pct": -2.16,
+          "ard_ci_lo": -3.37,
+          "ard_ci_hi": -0.96
+        },
+        "S3": {
+          "risk_at_0_pct": 18.94,
+          "risk_at_1_pct": 14.87,
+          "ard_pct": -4.06,
+          "ard_ci_lo": -5.68,
+          "ard_ci_hi": -2.44
+        }
+      }
+    },
+    "mimic_furo_death28d": {
+      "n": 29876,
+      "events": 4800,
+      "or_s0": {
+        "or": 1.052,
+        "ci_lo": 0.848,
+        "ci_hi": 1.306,
+        "p": 0.6431
+      },
+      "or_s1": {
+        "or": 1.175,
+        "ci_lo": 0.907,
+        "ci_hi": 1.522,
+        "p": 0.2214
+      },
+      "or_s2": {
+        "or": 0.895,
+        "ci_lo": 0.765,
+        "ci_hi": 1.047,
+        "p": 0.1641
+      },
+      "or_s3": {
+        "or": 1.0,
+        "ci_lo": 0.875,
+        "ci_hi": 1.143,
+        "p": 0.9966
+      },
+      "ror_s1_vs_s0": {
+        "or": 1.117,
+        "ci_lo": 0.802,
+        "ci_hi": 1.555,
+        "p": 0.5138
+      },
+      "ror_s2_vs_s0": {
+        "or": 0.85,
+        "ci_lo": 0.659,
+        "ci_hi": 1.097,
+        "p": 0.2127
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.95,
+        "ci_lo": 0.741,
+        "ci_hi": 1.218,
+        "p": 0.6857
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 9.53,
+          "risk_at_1_pct": 9.96,
+          "ard_pct": 0.43,
+          "ard_ci_lo": -1.4,
+          "ard_ci_hi": 2.25
+        },
+        "S1": {
+          "risk_at_0_pct": 10.24,
+          "risk_at_1_pct": 11.71,
+          "ard_pct": 1.48,
+          "ard_ci_lo": -0.96,
+          "ard_ci_hi": 3.91
+        },
+        "S2": {
+          "risk_at_0_pct": 14.63,
+          "risk_at_1_pct": 13.41,
+          "ard_pct": -1.22,
+          "ard_ci_lo": -2.9,
+          "ard_ci_hi": 0.47
+        },
+        "S3": {
+          "risk_at_0_pct": 27.62,
+          "risk_at_1_pct": 27.62,
+          "ard_pct": -0.01,
+          "ard_ci_lo": -2.34,
+          "ard_ci_hi": 2.33
+        }
+      }
+    },
+    "eicu_furo_hosp_death": {
+      "n": 43134,
+      "events": 4862,
+      "or_s0": {
+        "or": 1.165,
+        "ci_lo": 0.898,
+        "ci_hi": 1.511,
+        "p": 0.2509
+      },
+      "or_s1": {
+        "or": 0.719,
+        "ci_lo": 0.496,
+        "ci_hi": 1.041,
+        "p": 0.0805
+      },
+      "or_s2": {
+        "or": 0.967,
+        "ci_lo": 0.803,
+        "ci_hi": 1.166,
+        "p": 0.7276
+      },
+      "or_s3": {
+        "or": 0.932,
+        "ci_lo": 0.753,
+        "ci_hi": 1.154,
+        "p": 0.5185
+      },
+      "ror_s1_vs_s0": {
+        "or": 0.617,
+        "ci_lo": 0.395,
+        "ci_hi": 0.963,
+        "p": 0.0334
+      },
+      "ror_s2_vs_s0": {
+        "or": 0.831,
+        "ci_lo": 0.6,
+        "ci_hi": 1.15,
+        "p": 0.2631
+      },
+      "ror_s3_vs_s0": {
+        "or": 0.8,
+        "ci_lo": 0.589,
+        "ci_hi": 1.087,
+        "p": 0.1545
+      },
+      "marginal_ard_0_to_1": {
+        "S0": {
+          "risk_at_0_pct": 6.27,
+          "risk_at_1_pct": 7.16,
+          "ard_pct": 0.89,
+          "ard_ci_lo": -0.69,
+          "ard_ci_hi": 2.48
+        },
+        "S1": {
+          "risk_at_0_pct": 7.96,
+          "risk_at_1_pct": 5.97,
+          "ard_pct": -1.99,
+          "ard_ci_lo": -3.98,
+          "ard_ci_hi": 0.0
+        },
+        "S2": {
+          "risk_at_0_pct": 12.07,
+          "risk_at_1_pct": 11.75,
+          "ard_pct": -0.32,
+          "ard_ci_lo": -2.1,
+          "ard_ci_hi": 1.46
+        },
+        "S3": {
+          "risk_at_0_pct": 17.74,
+          "risk_at_1_pct": 16.87,
+          "ard_pct": -0.86,
+          "ard_ci_lo": -3.45,
+          "ard_ci_hi": 1.73
+        }
+      }
+    }
+  },
+  "bolus_responsiveness": [
+    {
+      "Subtype": "S0",
+      "N_clean_bolus": 2436,
+      "Pre_MAP_med": 81.0,
+      "Resp_dMAP_ge10pct": 32.6,
+      "Resp_dMAP_ge5mmHg": 43.0,
+      "Adj_OR_resp10": 1.0,
+      "CI_lo": 1.0,
+      "CI_hi": 1.0,
+      "P": null
+    },
+    {
+      "Subtype": "S1",
+      "N_clean_bolus": 1084,
+      "Pre_MAP_med": 78.0,
+      "Resp_dMAP_ge10pct": 34.3,
+      "Resp_dMAP_ge5mmHg": 43.1,
+      "Adj_OR_resp10": 0.902,
+      "CI_lo": 0.76,
+      "CI_hi": 1.071,
+      "P": 0.2394
+    },
+    {
+      "Subtype": "S2",
+      "N_clean_bolus": 4803,
+      "Pre_MAP_med": 70.0,
+      "Resp_dMAP_ge10pct": 38.0,
+      "Resp_dMAP_ge5mmHg": 46.5,
+      "Adj_OR_resp10": 0.63,
+      "CI_lo": 0.56,
+      "CI_hi": 0.708,
+      "P": 0.0
+    },
+    {
+      "Subtype": "S3",
+      "N_clean_bolus": 3247,
+      "Pre_MAP_med": 71.0,
+      "Resp_dMAP_ge10pct": 36.7,
+      "Resp_dMAP_ge5mmHg": 45.2,
+      "Adj_OR_resp10": 0.723,
+      "CI_lo": 0.633,
+      "CI_hi": 0.827,
+      "P": 0.0
+    }
+  ],
+  "subgroups": [
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Sepsis",
+      "N": 7844,
+      "Events": 2391,
+      "S0_mort_pct": 18.0,
+      "S3_mort_pct": 39.6,
+      "S3_vs_S0_OR": 2.119,
+      "CI_lo": 1.736,
+      "CI_hi": 2.586,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Non-Sepsis",
+      "N": 42411,
+      "Events": 4274,
+      "S0_mort_pct": 6.9,
+      "S3_mort_pct": 20.9,
+      "S3_vs_S0_OR": 2.232,
+      "CI_lo": 2.02,
+      "CI_hi": 2.466,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Cardiac/CVICU",
+      "N": 15884,
+      "Events": 1131,
+      "S0_mort_pct": 3.5,
+      "S3_mort_pct": 23.8,
+      "S3_vs_S0_OR": 4.037,
+      "CI_lo": 3.231,
+      "CI_hi": 5.044,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Non-Cardiac ICU",
+      "N": 34371,
+      "Events": 5534,
+      "S0_mort_pct": 8.9,
+      "S3_mort_pct": 28.6,
+      "S3_vs_S0_OR": 1.978,
+      "CI_lo": 1.801,
+      "CI_hi": 2.172,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Vasopressor",
+      "N": 17396,
+      "Events": 3073,
+      "S0_mort_pct": 9.6,
+      "S3_mort_pct": 34.5,
+      "S3_vs_S0_OR": 2.057,
+      "CI_lo": 1.769,
+      "CI_hi": 2.392,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "No Vasopressor",
+      "N": 32859,
+      "Events": 3592,
+      "S0_mort_pct": 6.9,
+      "S3_mort_pct": 20.9,
+      "S3_vs_S0_OR": 2.118,
+      "CI_lo": 1.899,
+      "CI_hi": 2.362,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Invasive MV",
+      "N": 18405,
+      "Events": 2689,
+      "S0_mort_pct": 10.1,
+      "S3_mort_pct": 30.8,
+      "S3_vs_S0_OR": 1.694,
+      "CI_lo": 1.474,
+      "CI_hi": 1.948,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Non-IMV",
+      "N": 31850,
+      "Events": 3976,
+      "S0_mort_pct": 6.4,
+      "S3_mort_pct": 25.3,
+      "S3_vs_S0_OR": 2.514,
+      "CI_lo": 2.255,
+      "CI_hi": 2.803,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Age >= 65",
+      "N": 27758,
+      "Events": 4689,
+      "S0_mort_pct": 11.4,
+      "S3_mort_pct": 31.0,
+      "S3_vs_S0_OR": 1.923,
+      "CI_lo": 1.735,
+      "CI_hi": 2.132,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "Age < 65",
+      "N": 22497,
+      "Events": 1976,
+      "S0_mort_pct": 3.8,
+      "S3_mort_pct": 22.3,
+      "S3_vs_S0_OR": 2.901,
+      "CI_lo": 2.477,
+      "CI_hi": 3.398,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "CKD",
+      "N": 7758,
+      "Events": 1504,
+      "S0_mort_pct": 11.7,
+      "S3_mort_pct": 25.8,
+      "S3_vs_S0_OR": 1.619,
+      "CI_lo": 1.318,
+      "CI_hi": 1.987,
+      "P": 0.0
+    },
+    {
+      "Database": "MIMIC-IV",
+      "Subgroup": "No CKD",
+      "N": 42497,
+      "Events": 5161,
+      "S0_mort_pct": 7.1,
+      "S3_mort_pct": 28.4,
+      "S3_vs_S0_OR": 2.429,
+      "CI_lo": 2.207,
+      "CI_hi": 2.674,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Sepsis",
+      "N": 12705,
+      "Events": 2077,
+      "S0_mort_pct": 6.5,
+      "S3_mort_pct": 23.0,
+      "S3_vs_S0_OR": 2.242,
+      "CI_lo": 1.769,
+      "CI_hi": 2.84,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Non-Sepsis",
+      "N": 82707,
+      "Events": 6705,
+      "S0_mort_pct": 4.1,
+      "S3_mort_pct": 16.3,
+      "S3_vs_S0_OR": 1.758,
+      "CI_lo": 1.557,
+      "CI_hi": 1.986,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Cardiac ICU",
+      "N": 22334,
+      "Events": 1863,
+      "S0_mort_pct": 3.4,
+      "S3_mort_pct": 18.2,
+      "S3_vs_S0_OR": 2.194,
+      "CI_lo": 1.615,
+      "CI_hi": 2.98,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Non-Cardiac ICU",
+      "N": 73078,
+      "Events": 6919,
+      "S0_mort_pct": 4.5,
+      "S3_mort_pct": 17.9,
+      "S3_vs_S0_OR": 1.743,
+      "CI_lo": 1.556,
+      "CI_hi": 1.953,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Vasopressor",
+      "N": 13116,
+      "Events": 2819,
+      "S0_mort_pct": 14.2,
+      "S3_mort_pct": 31.8,
+      "S3_vs_S0_OR": 1.604,
+      "CI_lo": 1.321,
+      "CI_hi": 1.948,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "No Vasopressor",
+      "N": 82296,
+      "Events": 5963,
+      "S0_mort_pct": 3.8,
+      "S3_mort_pct": 13.3,
+      "S3_vs_S0_OR": 1.755,
+      "CI_lo": 1.551,
+      "CI_hi": 1.986,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Invasive MV",
+      "N": 27687,
+      "Events": 4969,
+      "S0_mort_pct": 11.5,
+      "S3_mort_pct": 30.4,
+      "S3_vs_S0_OR": 1.437,
+      "CI_lo": 1.243,
+      "CI_hi": 1.66,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Non-IMV",
+      "N": 67725,
+      "Events": 3813,
+      "S0_mort_pct": 2.2,
+      "S3_mort_pct": 11.5,
+      "S3_vs_S0_OR": 2.244,
+      "CI_lo": 1.946,
+      "CI_hi": 2.589,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Age >= 65",
+      "N": 50376,
+      "Events": 5806,
+      "S0_mort_pct": 5.9,
+      "S3_mort_pct": 20.7,
+      "S3_vs_S0_OR": 1.823,
+      "CI_lo": 1.624,
+      "CI_hi": 2.046,
+      "P": 0.0
+    },
+    {
+      "Database": "eICU-CRD",
+      "Subgroup": "Age < 65",
+      "N": 45036,
+      "Events": 2976,
+      "S0_mort_pct": 2.9,
+      "S3_mort_pct": 14.5,
+      "S3_vs_S0_OR": 1.809,
+      "CI_lo": 1.564,
+      "CI_hi": 2.092,
+      "P": 0.0
+    }
+  ]
+}

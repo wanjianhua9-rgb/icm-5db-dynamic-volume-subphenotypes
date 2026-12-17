@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this codebase or fixed EM-GMM derivation parameters, please cite the accompanying Intensive Care Medicine manuscript."
+title: "Dynamic volume subphenotypes and heterogeneity of response to active decongestion in critically ill patients: a multicenter validation study"
+type: software
+version: "2.0.0-icm-5db"
+date-released: "2026-12-16"
+license: MIT
+keywords:
+  - intensive care medicine
+  - fluid management
+  - venous congestion
+  - dynamic volume subphenotypes
+  - heterogeneous treatment effects
+  - overlap weighting
+  - MIMIC-IV
+  - eICU-CRD
+  - NWICU
+  - SICdb
+  - HiRID
+authors:
+  - family-names: "Corresponding Author"
+    given-names: "To Be Completed"

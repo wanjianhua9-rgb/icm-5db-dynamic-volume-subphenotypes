@@ -1,0 +1,11 @@
+Dropped_Feature,ARI_vs_Full10,S3_vs_S0_OR,CI_lo,CI_hi
+CVP,0.673,2.275,2.097,2.468
+Natriuretic_Peptide,0.656,2.274,2.097,2.465
+MAP,0.512,2.339,2.167,2.524
+Lactate,0.575,1.996,1.841,2.164
+Creatinine,0.518,2.343,2.154,2.548
+BUN_Cr_Ratio,0.685,2.052,1.895,2.221
+Hematocrit,0.529,2.223,2.026,2.44
+Albumin,0.357,1.964,1.793,2.15
+Urine_Output,0.443,2.43,2.235,2.643
+Net_Fluid_Balance,0.542,2.076,1.877,2.295

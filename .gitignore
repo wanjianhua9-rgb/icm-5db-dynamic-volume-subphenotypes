@@ -1,0 +1,24 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# macOS metadata & AppleDouble files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Raw PhysioNet patient-level databases & intermediate binary caches (DO NOT COMMIT)
+data/
+raw_data/
+*.pkl
+*.parquet
+*.feather
+*.duckdb
+*.sqlite
+*.db
+config/paths.yaml

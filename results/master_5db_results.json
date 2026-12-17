@@ -1,0 +1,1102 @@
+{
+  "total_n": 194044,
+  "total_landmark_24h_n": 111512,
+  "n_databases": 5,
+  "n_countries": 3,
+  "NWICU": {
+    "database": "NWICU v0.1.0 (USA)",
+    "analytic_n": 17190,
+    "landmark_24h_n": 9916,
+    "outcome": "death_28d",
+    "overall_mort_pct": 11.88,
+    "n_available_indicators": 7,
+    "coverage_pct": {
+      "CVP": 0.0,
+      "Natriuretic_Peptide": 15.0,
+      "MAP": 70.7,
+      "Lactate": 33.4,
+      "Creatinine": 99.1,
+      "BUN_Cr_Ratio": 98.8,
+      "Hematocrit": 98.2,
+      "Albumin": 78.9,
+      "Urine_Output": 0.0,
+      "Net_Fluid_Balance": 0.0
+    },
+    "avg_max_post_prob": 0.712,
+    "centroid_cosine_sim": [
+      0.985,
+      0.661,
+      0.993,
+      0.945
+    ],
+    "covariates_adjusted": [
+      "age",
+      "male",
+      "sepsis",
+      "chf",
+      "ckd"
+    ],
+    "subtypes": [
+      {
+        "Subtype": "S0",
+        "N": 6435,
+        "Pct": 37.4,
+        "CVP_med": null,
+        "NP_med": 161.0,
+        "MAP_med": 91.0,
+        "Lactate_med": 2.1,
+        "Creat_med": 1.0,
+        "FB_med": null,
+        "Mort_pct": 5.78
+      },
+      {
+        "Subtype": "S1",
+        "N": 654,
+        "Pct": 3.8,
+        "CVP_med": null,
+        "NP_med": 373.0,
+        "MAP_med": 95.3,
+        "Lactate_med": 3.4,
+        "Creat_med": 0.9,
+        "FB_med": null,
+        "Mort_pct": 10.09
+      },
+      {
+        "Subtype": "S2",
+        "N": 6607,
+        "Pct": 38.4,
+        "CVP_med": null,
+        "NP_med": 296.5,
+        "MAP_med": 75.5,
+        "Lactate_med": 1.8,
+        "Creat_med": 1.0,
+        "FB_med": null,
+        "Mort_pct": 12.23
+      },
+      {
+        "Subtype": "S3",
+        "N": 3494,
+        "Pct": 20.3,
+        "CVP_med": null,
+        "NP_med": 860.0,
+        "MAP_med": 77.7,
+        "Lactate_med": 4.8,
+        "Creat_med": 3.0,
+        "FB_med": null,
+        "Mort_pct": 22.81
+      }
+    ],
+    "s3_vs_s0_crude_or": {
+      "or": 4.816,
+      "ci_lo": 4.224,
+      "ci_hi": 5.491,
+      "p": 0.0,
+      "log_or": 1.5720255074490634,
+      "se": 0.06692230112530949
+    },
+    "s3_vs_s0_adj_or": {
+      "or": 4.483,
+      "ci_lo": 3.894,
+      "ci_hi": 5.161,
+      "p": 0.0,
+      "log_or": 1.5003366219266114,
+      "se": 0.07187243256828395
+    },
+    "dynamic_trajectories": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 7214,
+        "Pct": 72.8,
+        "Mort_pct": 11.52,
+        "or": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "p": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 841,
+        "Pct": 8.5,
+        "Mort_pct": 17.0,
+        "or": 1.541,
+        "ci_lo": 1.263,
+        "ci_hi": 1.881,
+        "p": 0.0
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 300,
+        "Pct": 3.0,
+        "Mort_pct": 30.33,
+        "or": 3.288,
+        "ci_lo": 2.522,
+        "ci_hi": 4.286,
+        "p": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 1561,
+        "Pct": 15.7,
+        "Mort_pct": 26.97,
+        "or": 3.135,
+        "ci_lo": 2.696,
+        "ci_hi": 3.646,
+        "p": 0.0
+      }
+    ],
+    "persistent_vs_early_resolved_s3_or": {
+      "or": 2.034,
+      "ci_lo": 1.629,
+      "ci_hi": 2.54,
+      "p": 0.0,
+      "log_or": 0.7101055927486969,
+      "se": 0.1132413736200081
+    },
+    "incremental": {
+      "M1_AUROC": 0.6265,
+      "M2_PlusD1_AUROC": 0.6678,
+      "M3_PlusD1D2_AUROC": 0.6865,
+      "D2_vs_D1_NRI": 0.291
+    },
+    "fluid_hte": null
+  },
+  "SICdb": {
+    "database": "SICdb v1.0.8 (Austria)",
+    "analytic_n": 14725,
+    "landmark_24h_n": 9044,
+    "outcome": "death_28d",
+    "overall_mort_pct": 8.81,
+    "n_available_indicators": 10,
+    "coverage_pct": {
+      "CVP": 47.0,
+      "Natriuretic_Peptide": 14.1,
+      "MAP": 99.9,
+      "Lactate": 99.0,
+      "Creatinine": 97.1,
+      "BUN_Cr_Ratio": 97.1,
+      "Hematocrit": 99.2,
+      "Albumin": 7.3,
+      "Urine_Output": 89.6,
+      "Net_Fluid_Balance": 89.2
+    },
+    "avg_max_post_prob": 0.785,
+    "centroid_cosine_sim": [
+      0.953,
+      0.988,
+      0.939,
+      0.98
+    ],
+    "covariates_adjusted": [
+      "age",
+      "male",
+      "sepsis",
+      "saps3",
+      "vaso_d1"
+    ],
+    "subtypes": [
+      {
+        "Subtype": "S0",
+        "N": 4846,
+        "Pct": 32.9,
+        "CVP_med": 9.6,
+        "NP_med": 386.0,
+        "MAP_med": 81.2,
+        "Lactate_med": 1.7,
+        "Creat_med": 0.9,
+        "FB_med": 36.5,
+        "Mort_pct": 4.15,
+        "Vaso_pct": 44.9,
+        "SAPS3_med": 39.0,
+        "CRRT_pct": 0.95,
+        "AKI168_pct": 46.5,
+        "PAPD_med": 17.6
+      },
+      {
+        "Subtype": "S1",
+        "N": 1777,
+        "Pct": 12.1,
+        "CVP_med": 8.1,
+        "NP_med": 849.9,
+        "MAP_med": 77.5,
+        "Lactate_med": 2.1,
+        "Creat_med": 0.8,
+        "FB_med": 21.9,
+        "Mort_pct": 4.56,
+        "Vaso_pct": 58.3,
+        "SAPS3_med": 40.0,
+        "CRRT_pct": 0.84,
+        "AKI168_pct": 35.6,
+        "PAPD_med": 14.6
+      },
+      {
+        "Subtype": "S2",
+        "N": 4560,
+        "Pct": 31.0,
+        "CVP_med": 9.4,
+        "NP_med": 969.0,
+        "MAP_med": 70.2,
+        "Lactate_med": 1.9,
+        "Creat_med": 0.9,
+        "FB_med": 64.3,
+        "Mort_pct": 5.83,
+        "Vaso_pct": 72.1,
+        "SAPS3_med": 43.0,
+        "CRRT_pct": 1.18,
+        "AKI168_pct": 65.8,
+        "PAPD_med": 15.8
+      },
+      {
+        "Subtype": "S3",
+        "N": 3542,
+        "Pct": 24.1,
+        "CVP_med": 12.4,
+        "NP_med": 4308.0,
+        "MAP_med": 70.1,
+        "Lactate_med": 3.7,
+        "Creat_med": 1.6,
+        "FB_med": 89.0,
+        "Mort_pct": 21.15,
+        "Vaso_pct": 76.8,
+        "SAPS3_med": 55.0,
+        "CRRT_pct": 16.85,
+        "AKI168_pct": 77.8,
+        "PAPD_med": 20.9
+      }
+    ],
+    "s3_vs_s0_crude_or": {
+      "or": 6.197,
+      "ci_lo": 5.267,
+      "ci_hi": 7.292,
+      "p": 0.0,
+      "log_or": 1.8241091607608997,
+      "se": 0.08296722886284719
+    },
+    "s3_vs_s0_adj_or": {
+      "or": 2.235,
+      "ci_lo": 1.849,
+      "ci_hi": 2.703,
+      "p": 0.0,
+      "log_or": 0.8044419911700985,
+      "se": 0.09683720412366763
+    },
+    "dynamic_trajectories": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 5915,
+        "Pct": 65.4,
+        "Mort_pct": 5.75,
+        "or": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "p": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 1380,
+        "Pct": 15.3,
+        "Mort_pct": 11.88,
+        "or": 1.253,
+        "ci_lo": 1.005,
+        "ci_hi": 1.564,
+        "p": 0.0453
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 350,
+        "Pct": 3.9,
+        "Mort_pct": 16.0,
+        "or": 2.074,
+        "ci_lo": 1.491,
+        "ci_hi": 2.885,
+        "p": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 1399,
+        "Pct": 15.5,
+        "Mort_pct": 30.02,
+        "or": 2.946,
+        "ci_lo": 2.436,
+        "ci_hi": 3.562,
+        "p": 0.0
+      }
+    ],
+    "persistent_vs_early_resolved_s3_or": {
+      "or": 2.35,
+      "ci_lo": 1.879,
+      "ci_hi": 2.939,
+      "p": 0.0,
+      "log_or": 0.8544315138022474,
+      "se": 0.11407863096290574
+    },
+    "incremental": {
+      "M1_AUROC": 0.8196,
+      "M2_PlusD1_AUROC": 0.8275,
+      "M3_PlusD1D2_AUROC": 0.8354,
+      "D2_vs_D1_NRI": 0.431
+    },
+    "fluid_hte": {
+      "cont_plus1L": {
+        "n": 8503,
+        "or": {
+          "S0": {
+            "or": 0.987,
+            "ci_lo": 0.888,
+            "ci_hi": 1.097,
+            "p": 0.8081,
+            "log_or": -0.013042813028334651,
+            "se": 0.05370069779548084
+          },
+          "S1": {
+            "or": 0.93,
+            "ci_lo": 0.788,
+            "ci_hi": 1.099,
+            "p": 0.3953,
+            "log_or": -0.07223071007401739,
+            "se": 0.08496996718861015
+          },
+          "S2": {
+            "or": 1.087,
+            "ci_lo": 0.996,
+            "ci_hi": 1.186,
+            "p": 0.0627,
+            "log_or": 0.08324773736198475,
+            "se": 0.044730559942290735
+          },
+          "S3": {
+            "or": 1.186,
+            "ci_lo": 1.13,
+            "ci_hi": 1.245,
+            "p": 0.0,
+            "log_or": 0.17063875720100052,
+            "se": 0.02454803361900158
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 1.202,
+          "ci_lo": 1.07,
+          "ci_hi": 1.349,
+          "p": 0.0019,
+          "log_or": 0.18368157022933518,
+          "se": 0.05903836300049248
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": -0.08,
+            "ci_lo": -0.68,
+            "ci_hi": 0.53,
+            "se": 0.311
+          },
+          "S1": {
+            "ard_pct": -0.31,
+            "ci_lo": -1.02,
+            "ci_hi": 0.41,
+            "se": 0.363
+          },
+          "S2": {
+            "ard_pct": 0.42,
+            "ci_lo": 0.01,
+            "ci_hi": 0.84,
+            "se": 0.21
+          },
+          "S3": {
+            "ard_pct": 1.96,
+            "ci_lo": 1.5,
+            "ci_hi": 2.43,
+            "se": 0.237
+          }
+        }
+      },
+      "active_decongestion": {
+        "n": 8503,
+        "or": {
+          "S0": {
+            "or": 1.607,
+            "ci_lo": 0.952,
+            "ci_hi": 2.713,
+            "p": 0.0761,
+            "log_or": 0.4742213622342295,
+            "se": 0.26731350845100604
+          },
+          "S1": {
+            "or": 1.183,
+            "ci_lo": 0.593,
+            "ci_hi": 2.36,
+            "p": 0.6324,
+            "log_or": 0.16843551113956595,
+            "se": 0.3521451091579822
+          },
+          "S2": {
+            "or": 0.947,
+            "ci_lo": 0.524,
+            "ci_hi": 1.711,
+            "p": 0.8577,
+            "log_or": -0.05409262443939755,
+            "se": 0.301708705703163
+          },
+          "S3": {
+            "or": 0.489,
+            "ci_lo": 0.298,
+            "ci_hi": 0.801,
+            "p": 0.0045,
+            "log_or": -0.7159727271111354,
+            "se": 0.2522246712076898
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 0.304,
+          "ci_lo": 0.148,
+          "ci_hi": 0.624,
+          "p": 0.0012,
+          "log_or": -1.1901940893453649,
+          "se": 0.3667046920610487
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": 3.08,
+            "ci_lo": -0.76,
+            "ci_hi": 6.93,
+            "se": 1.961
+          },
+          "S1": {
+            "ard_pct": 0.74,
+            "ci_lo": -2.4,
+            "ci_hi": 3.87,
+            "se": 1.599
+          },
+          "S2": {
+            "ard_pct": -0.29,
+            "ci_lo": -3.44,
+            "ci_hi": 2.86,
+            "se": 1.606
+          },
+          "S3": {
+            "ard_pct": -8.35,
+            "ci_lo": -13.22,
+            "ci_hi": -3.47,
+            "se": 2.487
+          }
+        }
+      },
+      "ow_active_decongestion": {
+        "S0": {
+          "n": 1969,
+          "n_neg": 229,
+          "ow_ard_pct": 2.67,
+          "ci_lo": -1.14,
+          "ci_hi": 6.48,
+          "se_ard": 1.945,
+          "ow_or": {
+            "or": 1.486,
+            "ci_lo": 0.901,
+            "ci_hi": 2.451,
+            "p": 0.1208,
+            "log_or": 0.39608622814068317,
+            "se": 0.25533101746055686
+          },
+          "post_max_smd": 0.0
+        },
+        "S1": {
+          "n": 1121,
+          "n_neg": 221,
+          "ow_ard_pct": 0.74,
+          "ci_lo": -2.83,
+          "ci_hi": 4.31,
+          "se_ard": 1.822,
+          "ow_or": {
+            "or": 1.149,
+            "ci_lo": 0.6,
+            "ci_hi": 2.198,
+            "p": 0.6756,
+            "log_or": 0.13852798399060076,
+            "se": 0.3310429674170547
+          },
+          "post_max_smd": 0.0
+        },
+        "S2": {
+          "n": 2770,
+          "n_neg": 209,
+          "ow_ard_pct": -0.58,
+          "ci_lo": -4.09,
+          "ci_hi": 2.93,
+          "se_ard": 1.79,
+          "ow_or": {
+            "or": 0.913,
+            "ci_lo": 0.517,
+            "ci_hi": 1.612,
+            "p": 0.7528,
+            "log_or": -0.09139652774023252,
+            "se": 0.2901463868870197
+          },
+          "post_max_smd": 0.0
+        },
+        "S3": {
+          "n": 2643,
+          "n_neg": 186,
+          "ow_ard_pct": -6.74,
+          "ci_lo": -11.88,
+          "ci_hi": -1.59,
+          "se_ard": 2.625,
+          "ow_or": {
+            "or": 0.608,
+            "ci_lo": 0.391,
+            "ci_hi": 0.946,
+            "p": 0.0274,
+            "log_or": -0.49727278716144674,
+            "se": 0.22548309101710817
+          },
+          "post_max_smd": 0.0
+        }
+      },
+      "furosemide_24_48h": {
+        "n": 8503,
+        "or": {
+          "S0": {
+            "or": 2.198,
+            "ci_lo": 1.368,
+            "ci_hi": 3.531,
+            "p": 0.0011,
+            "log_or": 0.7874770352982317,
+            "se": 0.24182752118161524
+          },
+          "S1": {
+            "or": 1.057,
+            "ci_lo": 0.504,
+            "ci_hi": 2.215,
+            "p": 0.884,
+            "log_or": 0.05506257846092155,
+            "se": 0.37754770361165857
+          },
+          "S2": {
+            "or": 0.94,
+            "ci_lo": 0.611,
+            "ci_hi": 1.447,
+            "p": 0.7778,
+            "log_or": -0.06209189481720001,
+            "se": 0.22002373673538225
+          },
+          "S3": {
+            "or": 0.986,
+            "ci_lo": 0.73,
+            "ci_hi": 1.334,
+            "p": 0.9295,
+            "log_or": -0.013600734139686765,
+            "se": 0.15378004397317185
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 0.449,
+          "ci_lo": 0.256,
+          "ci_hi": 0.788,
+          "p": 0.0053,
+          "log_or": -0.8010777694379184,
+          "se": 0.2873532165292031
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": 5.54,
+            "ci_lo": 1.55,
+            "ci_hi": 9.54,
+            "se": 2.037
+          },
+          "S1": {
+            "ard_pct": 0.24,
+            "ci_lo": -2.97,
+            "ci_hi": 3.44,
+            "se": 1.635
+          },
+          "S2": {
+            "ard_pct": -0.34,
+            "ci_lo": -2.64,
+            "ci_hi": 1.97,
+            "se": 1.175
+          },
+          "S3": {
+            "ard_pct": -0.18,
+            "ci_lo": -4.24,
+            "ci_hi": 3.87,
+            "se": 2.068
+          }
+        }
+      }
+    }
+  },
+  "HiRID": {
+    "database": "HiRID v1.1.1 (Switzerland)",
+    "analytic_n": 16462,
+    "landmark_24h_n": 8722,
+    "outcome": "hosp_death",
+    "overall_mort_pct": 8.18,
+    "n_available_indicators": 10,
+    "coverage_pct": {
+      "CVP": 62.6,
+      "Natriuretic_Peptide": 1.2,
+      "MAP": 99.6,
+      "Lactate": 89.7,
+      "Creatinine": 87.8,
+      "BUN_Cr_Ratio": 76.2,
+      "Hematocrit": 96.2,
+      "Albumin": 7.4,
+      "Urine_Output": 94.0,
+      "Net_Fluid_Balance": 99.8
+    },
+    "avg_max_post_prob": 0.81,
+    "centroid_cosine_sim": [
+      0.978,
+      0.954,
+      0.979,
+      0.944
+    ],
+    "covariates_adjusted": [
+      "age",
+      "male",
+      "vaso_d1",
+      "imv_d1"
+    ],
+    "subtypes": [
+      {
+        "Subtype": "S0",
+        "N": 5167,
+        "Pct": 31.4,
+        "CVP_med": 7.0,
+        "NP_med": 536.0,
+        "MAP_med": 85.0,
+        "Lactate_med": 1.6,
+        "Creat_med": 0.8,
+        "FB_med": -0.8,
+        "Mort_pct": 6.79,
+        "Vaso_pct": 24.4,
+        "IMV_pct": 51.5
+      },
+      {
+        "Subtype": "S1",
+        "N": 2459,
+        "Pct": 14.9,
+        "CVP_med": 5.0,
+        "NP_med": 1369.0,
+        "MAP_med": 84.0,
+        "Lactate_med": 1.4,
+        "Creat_med": 0.7,
+        "FB_med": -19.1,
+        "Mort_pct": 5.41,
+        "Vaso_pct": 22.9,
+        "IMV_pct": 47.5
+      },
+      {
+        "Subtype": "S2",
+        "N": 4797,
+        "Pct": 29.1,
+        "CVP_med": 8.0,
+        "NP_med": 2329.5,
+        "MAP_med": 69.0,
+        "Lactate_med": 1.8,
+        "Creat_med": 0.9,
+        "FB_med": 19.1,
+        "Mort_pct": 4.82,
+        "Vaso_pct": 53.5,
+        "IMV_pct": 74.5
+      },
+      {
+        "Subtype": "S3",
+        "N": 4039,
+        "Pct": 24.5,
+        "CVP_med": 10.0,
+        "NP_med": 7288.0,
+        "MAP_med": 64.0,
+        "Lactate_med": 4.4,
+        "Creat_med": 1.9,
+        "FB_med": 46.0,
+        "Mort_pct": 15.62,
+        "Vaso_pct": 76.8,
+        "IMV_pct": 82.7
+      }
+    ],
+    "s3_vs_s0_crude_or": {
+      "or": 2.54,
+      "ci_lo": 2.214,
+      "ci_hi": 2.915,
+      "p": 0.0,
+      "log_or": 0.9323377381147812,
+      "se": 0.0702485396851599
+    },
+    "s3_vs_s0_adj_or": {
+      "or": 1.256,
+      "ci_lo": 1.073,
+      "ci_hi": 1.469,
+      "p": 0.0045,
+      "log_or": 0.22774298671814874,
+      "se": 0.08007441349474374
+    },
+    "dynamic_trajectories": [
+      {
+        "Trajectory": "Persistently_NonCongested",
+        "N": 5875,
+        "Pct": 67.4,
+        "Mort_pct": 7.54,
+        "or": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "p": null
+      },
+      {
+        "Trajectory": "Early_Resolved_S3",
+        "N": 1154,
+        "Pct": 13.2,
+        "Mort_pct": 9.71,
+        "or": 0.913,
+        "ci_lo": 0.724,
+        "ci_hi": 1.151,
+        "p": 0.44
+      },
+      {
+        "Trajectory": "New_Onset_S3",
+        "N": 235,
+        "Pct": 2.7,
+        "Mort_pct": 17.87,
+        "or": 2.48,
+        "ci_lo": 1.739,
+        "ci_hi": 3.538,
+        "p": 0.0
+      },
+      {
+        "Trajectory": "Persistent_S3",
+        "N": 1458,
+        "Pct": 16.7,
+        "Mort_pct": 19.27,
+        "or": 2.184,
+        "ci_lo": 1.831,
+        "ci_hi": 2.606,
+        "p": 0.0
+      }
+    ],
+    "persistent_vs_early_resolved_s3_or": {
+      "or": 2.393,
+      "ci_lo": 1.886,
+      "ci_hi": 3.036,
+      "p": 0.0,
+      "log_or": 0.8725227796070171,
+      "se": 0.12135823234464098
+    },
+    "incremental": {
+      "M1_AUROC": 0.6515,
+      "M2_PlusD1_AUROC": 0.6737,
+      "M3_PlusD1D2_AUROC": 0.7021,
+      "D2_vs_D1_NRI": 0.33
+    },
+    "fluid_hte": {
+      "cont_plus1L": {
+        "n": 8578,
+        "or": {
+          "S0": {
+            "or": 1.345,
+            "ci_lo": 1.216,
+            "ci_hi": 1.488,
+            "p": 0.0,
+            "log_or": 0.2966037849815923,
+            "se": 0.05141537737898759
+          },
+          "S1": {
+            "or": 1.19,
+            "ci_lo": 1.021,
+            "ci_hi": 1.387,
+            "p": 0.0263,
+            "log_or": 0.17378484678229883,
+            "se": 0.07822054106563599
+          },
+          "S2": {
+            "or": 1.322,
+            "ci_lo": 1.225,
+            "ci_hi": 1.427,
+            "p": 0.0,
+            "log_or": 0.2789519987941499,
+            "se": 0.03893360875266021
+          },
+          "S3": {
+            "or": 1.25,
+            "ci_lo": 1.192,
+            "ci_hi": 1.312,
+            "p": 0.0,
+            "log_or": 0.22344303720411338,
+            "se": 0.024591509921747842
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 0.929,
+          "ci_lo": 0.831,
+          "ci_hi": 1.039,
+          "p": 0.1991,
+          "log_or": -0.07316074777747891,
+          "se": 0.056967336328731875
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": 2.74,
+            "ci_lo": 1.69,
+            "ci_hi": 3.8,
+            "se": 0.538
+          },
+          "S1": {
+            "ard_pct": 1.16,
+            "ci_lo": -0.03,
+            "ci_hi": 2.36,
+            "se": 0.608
+          },
+          "S2": {
+            "ard_pct": 2.04,
+            "ci_lo": 1.44,
+            "ci_hi": 2.64,
+            "se": 0.305
+          },
+          "S3": {
+            "ard_pct": 2.77,
+            "ci_lo": 2.16,
+            "ci_hi": 3.38,
+            "se": 0.31
+          }
+        }
+      },
+      "active_decongestion": {
+        "n": 8578,
+        "or": {
+          "S0": {
+            "or": 0.478,
+            "ci_lo": 0.356,
+            "ci_hi": 0.642,
+            "p": 0.0,
+            "log_or": -0.7379672398493655,
+            "se": 0.15044041466033375
+          },
+          "S1": {
+            "or": 0.527,
+            "ci_lo": 0.329,
+            "ci_hi": 0.843,
+            "p": 0.0076,
+            "log_or": -0.6404872169969464,
+            "se": 0.239798916246814
+          },
+          "S2": {
+            "or": 0.431,
+            "ci_lo": 0.303,
+            "ci_hi": 0.612,
+            "p": 0.0,
+            "log_or": -0.8418455900258472,
+            "se": 0.1789758909438295
+          },
+          "S3": {
+            "or": 0.424,
+            "ci_lo": 0.329,
+            "ci_hi": 0.546,
+            "p": 0.0,
+            "log_or": -0.8588548856335075,
+            "se": 0.12938547419281737
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 0.886,
+          "ci_lo": 0.601,
+          "ci_hi": 1.307,
+          "p": 0.5422,
+          "log_or": -0.12088764578414202,
+          "se": 0.19833797145468973
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": -5.62,
+            "ci_lo": -7.77,
+            "ci_hi": -3.48,
+            "se": 1.094
+          },
+          "S1": {
+            "ard_pct": -3.75,
+            "ci_lo": -6.6,
+            "ci_hi": -0.9,
+            "se": 1.456
+          },
+          "S2": {
+            "ard_pct": -5.32,
+            "ci_lo": -7.36,
+            "ci_hi": -3.27,
+            "se": 1.045
+          },
+          "S3": {
+            "ard_pct": -9.75,
+            "ci_lo": -12.39,
+            "ci_hi": -7.11,
+            "se": 1.347
+          }
+        }
+      },
+      "ow_active_decongestion": {
+        "S0": {
+          "n": 2512,
+          "n_neg": 1193,
+          "ow_ard_pct": -5.55,
+          "ci_lo": -7.73,
+          "ci_hi": -3.37,
+          "se_ard": 1.114,
+          "ow_or": {
+            "or": 0.49,
+            "ci_lo": 0.366,
+            "ci_hi": 0.657,
+            "p": 0.0,
+            "log_or": -0.7129675904215845,
+            "se": 0.14917581687727366
+          },
+          "post_max_smd": 0.0
+        },
+        "S1": {
+          "n": 1223,
+          "n_neg": 754,
+          "ow_ard_pct": -3.75,
+          "ci_lo": -6.72,
+          "ci_hi": -0.78,
+          "se_ard": 1.515,
+          "ow_or": {
+            "or": 0.541,
+            "ci_lo": 0.339,
+            "ci_hi": 0.865,
+            "p": 0.0102,
+            "log_or": -0.6137857137499907,
+            "se": 0.23889629450445998
+          },
+          "post_max_smd": 0.0
+        },
+        "S2": {
+          "n": 2315,
+          "n_neg": 975,
+          "ow_ard_pct": -5.18,
+          "ci_lo": -7.25,
+          "ci_hi": -3.1,
+          "se_ard": 1.059,
+          "ow_or": {
+            "or": 0.447,
+            "ci_lo": 0.315,
+            "ci_hi": 0.634,
+            "p": 0.0,
+            "log_or": -0.8057901218650807,
+            "se": 0.1784815131511669
+          },
+          "post_max_smd": 0.0
+        },
+        "S3": {
+          "n": 2528,
+          "n_neg": 1034,
+          "ow_ard_pct": -9.89,
+          "ci_lo": -12.52,
+          "ci_hi": -7.25,
+          "se_ard": 1.345,
+          "ow_or": {
+            "or": 0.423,
+            "ci_lo": 0.33,
+            "ci_hi": 0.543,
+            "p": 0.0,
+            "log_or": -0.8600558863384711,
+            "se": 0.12739349455416682
+          },
+          "post_max_smd": 0.0
+        }
+      },
+      "furosemide_24_48h": {
+        "n": 8578,
+        "or": {
+          "S0": {
+            "or": 0.805,
+            "ci_lo": 0.557,
+            "ci_hi": 1.164,
+            "p": 0.249,
+            "log_or": -0.2165439156678407,
+            "se": 0.1878324085265105
+          },
+          "S1": {
+            "or": 0.931,
+            "ci_lo": 0.534,
+            "ci_hi": 1.626,
+            "p": 0.8023,
+            "log_or": -0.07117179295546108,
+            "se": 0.284198674332542
+          },
+          "S2": {
+            "or": 0.738,
+            "ci_lo": 0.536,
+            "ci_hi": 1.017,
+            "p": 0.0633,
+            "log_or": -0.30360984986601763,
+            "se": 0.1634900955308442
+          },
+          "S3": {
+            "or": 0.404,
+            "ci_lo": 0.317,
+            "ci_hi": 0.516,
+            "p": 0.0,
+            "log_or": -0.9053762948539621,
+            "se": 0.12457799109145151
+          }
+        },
+        "ror_s3_vs_s0": {
+          "or": 0.502,
+          "ci_lo": 0.324,
+          "ci_hi": 0.779,
+          "p": 0.0021,
+          "log_or": -0.6888323791861214,
+          "se": 0.22372903645222775
+        },
+        "marginal_ard": {
+          "S0": {
+            "ard_pct": -1.64,
+            "ci_lo": -4.3,
+            "ci_hi": 1.01,
+            "se": 1.354
+          },
+          "S1": {
+            "ard_pct": -0.4,
+            "ci_lo": -3.46,
+            "ci_hi": 2.67,
+            "se": 1.562
+          },
+          "S2": {
+            "ard_pct": -2.06,
+            "ci_lo": -4.19,
+            "ci_hi": 0.07,
+            "se": 1.088
+          },
+          "S3": {
+            "ard_pct": -10.54,
+            "ci_lo": -13.22,
+            "ci_hi": -7.86,
+            "se": 1.366
+          }
+        }
+      }
+    }
+  },
+  "pooled_meta": {
+    "s3_vs_s0_adj_or_5db": {
+      "pooled_or": 2.2,
+      "ci_lo": 1.536,
+      "ci_hi": 3.15,
+      "p": 0.0,
+      "I2_pct": 97.5
+    },
+    "persistent_vs_early_resolved_s3_or_5db": {
+      "pooled_or": 2.065,
+      "ci_lo": 1.704,
+      "ci_hi": 2.502,
+      "p": 0.0,
+      "I2_pct": 85.9
+    },
+    "ow_decongestion_ard_s3_4db": {
+      "pooled_est": -8.51,
+      "ci_lo": -13.31,
+      "ci_hi": -3.71,
+      "p": 0.0005,
+      "I2_pct": 92.2
+    },
+    "ow_decongestion_ard_s0_4db": {
+      "pooled_est": -2.92,
+      "ci_lo": -5.77,
+      "ci_hi": -0.08,
+      "p": 0.0438,
+      "I2_pct": 90.1
+    }
+  }
+}

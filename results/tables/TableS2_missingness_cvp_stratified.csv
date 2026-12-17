@@ -1,0 +1,5 @@
+Analysis,N,S0_mort_pct,S1_mort_pct,S2_mort_pct,S3_mort_pct,S3_vs_S0_ratio
+MIMIC-IV_CVP_Observed,12856,2.8,4.7,3.4,27.5,9.82
+MIMIC-IV_CVP_Unobserved,37399,8.2,8.7,15.7,27.5,3.35
+eICU-CRD_CVP_Observed,16164,8.9,8.5,9.3,25.7,2.89
+eICU-CRD_CVP_Unobserved,79248,3.9,5.4,9.2,15.3,3.92

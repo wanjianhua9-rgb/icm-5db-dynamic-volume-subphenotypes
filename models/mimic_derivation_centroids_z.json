@@ -1,0 +1,148 @@
+{
+  "model_name": "Exact Marginalized Diagonal EM-GMM (K=4)",
+  "derivation_database": "MIMIC-IV v3.1 (N=50,255)",
+  "subtypes": {
+    "S0": "Normovolemic / Compensated",
+    "S1": "High-Output / Decongesting",
+    "S2": "Vasodilated / Hemodiluted",
+    "S3": "Congested-Cardiorenal / Hypoperfused"
+  },
+  "feature_order": [
+    "CVP",
+    "Natriuretic_Peptide",
+    "MAP",
+    "Lactate",
+    "Creatinine",
+    "BUN_Cr_Ratio",
+    "Hematocrit",
+    "Albumin",
+    "Urine_Output",
+    "Net_Fluid_Balance"
+  ],
+  "mimic_derivation_centroids_z": {
+    "S0": {
+      "CVP": -0.198,
+      "Natriuretic_Peptide": -0.609,
+      "MAP": 0.598,
+      "Lactate": -0.148,
+      "Creatinine": -0.267,
+      "BUN_Cr_Ratio": -0.251,
+      "Hematocrit": 0.692,
+      "Albumin": 0.797,
+      "Urine_Output": -0.227,
+      "Net_Fluid_Balance": -0.223
+    },
+    "S1": {
+      "CVP": -0.463,
+      "Natriuretic_Peptide": 0.008,
+      "MAP": 0.32,
+      "Lactate": -0.129,
+      "Creatinine": -0.401,
+      "BUN_Cr_Ratio": -0.239,
+      "Hematocrit": 0.026,
+      "Albumin": 0.205,
+      "Urine_Output": 1.356,
+      "Net_Fluid_Balance": -1.021
+    },
+    "S2": {
+      "CVP": -0.157,
+      "Natriuretic_Peptide": -0.115,
+      "MAP": -0.524,
+      "Lactate": -0.407,
+      "Creatinine": -0.296,
+      "BUN_Cr_Ratio": 0.24,
+      "Hematocrit": -0.445,
+      "Albumin": -0.311,
+      "Urine_Output": -0.138,
+      "Net_Fluid_Balance": 0.15
+    },
+    "S3": {
+      "CVP": 0.567,
+      "Natriuretic_Peptide": 0.528,
+      "MAP": -0.256,
+      "Lactate": 0.636,
+      "Creatinine": 0.92,
+      "BUN_Cr_Ratio": 0.138,
+      "Hematocrit": -0.29,
+      "Albumin": -0.49,
+      "Urine_Output": -0.329,
+      "Net_Fluid_Balance": 0.661
+    }
+  },
+  "eicu_zero_refit_centroids_z": {
+    "S0": {
+      "CVP": -0.098,
+      "Natriuretic_Peptide": -0.424,
+      "MAP": 0.585,
+      "Lactate": -0.081,
+      "Creatinine": -0.349,
+      "BUN_Cr_Ratio": -0.16,
+      "Hematocrit": 0.774,
+      "Albumin": 0.791,
+      "Urine_Output": -0.282,
+      "Net_Fluid_Balance": -0.251
+    },
+    "S1": {
+      "CVP": -0.393,
+      "Natriuretic_Peptide": 0.179,
+      "MAP": 0.321,
+      "Lactate": -0.128,
+      "Creatinine": -0.45,
+      "BUN_Cr_Ratio": -0.096,
+      "Hematocrit": -0.052,
+      "Albumin": 0.097,
+      "Urine_Output": 1.477,
+      "Net_Fluid_Balance": -1.016
+    },
+    "S2": {
+      "CVP": -0.18,
+      "Natriuretic_Peptide": -0.038,
+      "MAP": -0.558,
+      "Lactate": -0.408,
+      "Creatinine": -0.307,
+      "BUN_Cr_Ratio": 0.385,
+      "Hematocrit": -0.501,
+      "Albumin": -0.455,
+      "Urine_Output": -0.168,
+      "Net_Fluid_Balance": 0.0
+    },
+    "S3": {
+      "CVP": 0.376,
+      "Natriuretic_Peptide": 0.418,
+      "MAP": -0.211,
+      "Lactate": 0.496,
+      "Creatinine": 1.143,
+      "BUN_Cr_Ratio": -0.263,
+      "Hematocrit": -0.387,
+      "Albumin": -0.451,
+      "Urine_Output": -0.078,
+      "Net_Fluid_Balance": 0.854
+    }
+  },
+  "external_cosine_similarity_s0_to_s3": {
+    "eICU-CRD": [
+      0.982,
+      0.988,
+      0.974,
+      0.934
+    ],
+    "NWICU_7of10": [
+      0.985,
+      0.661,
+      0.993,
+      0.945
+    ],
+    "SICdb": [
+      0.953,
+      0.988,
+      0.939,
+      0.98
+    ],
+    "HiRID": [
+      0.978,
+      0.954,
+      0.979,
+      0.944
+    ]
+  }
+}

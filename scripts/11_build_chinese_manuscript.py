@@ -6,9 +6,10 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
+from _paths import FIGURE_DIR, MANUSCRIPT_DIR, RESULTS_DIR
 
-OUT_DIR = Path('/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1')
-FIG_DIR = OUT_DIR / 'figures'
+OUT_DIR = RESULTS_DIR
+FIG_DIR = FIGURE_DIR
 
 NAVY = RGBColor(0x1B, 0x4F, 0x72)
 DARK = RGBColor(0x22, 0x22, 0x22)
@@ -372,7 +373,7 @@ def build_chinese_manuscript(m, s):
         p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(6.7))
         add_body_zh(doc, fcap, space_after=6, italic=True)
 
-    out_zh = OUT_DIR / '01_手稿中文版_动态容量亚型与液体治疗异质性_CriticalCare.docx'
+    out_zh = MANUSCRIPT_DIR / '01_手稿中文版_动态容量亚型与液体治疗异质性_CriticalCare.docx'
     doc.save(out_zh)
     print(f"Saved full Chinese manuscript: {out_zh}")
 

@@ -2,13 +2,14 @@ import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from _paths import CVP_BOLUS_DIR, HIDDEN_FLUID_DIR, MIMIC_IV_DIR, MIMIC_NOTE_DIR, WORK_DIR
 
-TMP_DIR = Path('/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215')
+TMP_DIR = WORK_DIR
 TMP_DIR.mkdir(parents=True, exist_ok=True)
-TMP_HF = Path('/Volumes/万剑华硬盘/液体管理/tmp/hidden_fluid_20261031/data')
-TMP_CVP = Path('/Volumes/万剑华硬盘/液体管理/tmp/cvp_bolus_20261101/data')
-RAW_MIMIC = Path('/Volumes/万剑华硬盘/数据库/项目20：公共数据库爬取/raw_data/mimiciv-3.1')
-NOTE_DIR = Path('/Volumes/万剑华硬盘/数据库/mimic-iv-note-2.2/note')
+TMP_HF = HIDDEN_FLUID_DIR
+TMP_CVP = CVP_BOLUS_DIR
+RAW_MIMIC = MIMIC_IV_DIR
+NOTE_DIR = MIMIC_NOTE_DIR
 
 
 def main():

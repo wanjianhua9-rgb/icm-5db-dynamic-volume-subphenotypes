@@ -8,10 +8,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.path import Path as MplPath
 from matplotlib.patches import PathPatch, FancyBboxPatch
+from _paths import FIGURE_DIR, RESULTS_DIR, TABLE_DIR
 
-OUT_DIR = Path('/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1')
-FIG_DIR = OUT_DIR / 'figures'
-TAB_DIR = OUT_DIR / 'tables'
+OUT_DIR = RESULTS_DIR
+FIG_DIR = FIGURE_DIR
+TAB_DIR = TABLE_DIR
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Critical Care Publication Typography & Palette

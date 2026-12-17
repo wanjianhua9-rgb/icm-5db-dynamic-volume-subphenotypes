@@ -20,6 +20,7 @@
 
 | 阶段 | 脚本文件 | 核心功能 |
 | :--- | :--- | :--- |
+| **路径配置** | `_paths.py` | 统一解析全部输入与输出目录（环境变量优先，缺省回落到仓库相对路径），因此任何脚本源码均无需修改 |
 | **数据提取** | `01_extract_mimic_full.py` | MIMIC-IV v3.1 队列、第 1/2 天 10 项指标、清洁晶体推注与外部器官验证指标提取 |
 | **数据提取** | `02_extract_eicu_full.py` | eICU-CRD v2.0（美国 206 家医院）队列、第 1/2 天特征与 APACHE IV 提取 |
 | **双库核心分析** | `03_run_full_dualdb_analysis.py` | 精确边缘化 EM-GMM 构建、eICU 零重拟合验证、动态轨迹、液体 HTE 与推注分析 |
@@ -30,6 +31,31 @@
 | **五库核心汇总** | `14_run_5db_master_analysis.py` | 补齐 SICdb/HiRID 混杂校正（升压药、有创机械通气、呋塞米）与五库随机效应荟萃分析 |
 | **五库顶刊图表** | `15_generate_5db_icm_figures.py` | 重绘 300 DPI 五库跨大西洋主图 Fig. 1–3 |
 | **ICM 投稿包** | `16_build_icm_5db_submission_package.py` | 一键生成五库 ICM 中英文手稿、Cover Letter、ESM 并执行字数与学术用语自动校验 |
+
+## 环境变量与路径配置
+
+全部输入与输出目录由 `scripts/_paths.py` 从环境变量解析，未设置时回落到仓库内相对路径，因此**无需修改任何脚本源码**。复制模板并按需填写后导出即可：
+
+```bash
+cp config/paths.example.env config/paths.env
+# 填写 5 个 PhysioNet 数据库路径与 2 个预抽取输入目录
+set -a; source config/paths.env; set +a
+```
+
+| 环境变量 | 默认值 | 使用脚本 | 内容 |
+| :--- | :--- | :--- | :--- |
+| `MIMIC_IV_DIR` | `data/mimiciv-3.1` | 01 | MIMIC-IV v3.1 `hosp/`、`icu/` 原始表 |
+| `EICU_CRD_DIR` | `data/eicu-crd-2.0` | 02 | eICU-CRD v2.0 原始表 |
+| `NWICU_DIR` | `data/nwicu-0.1.0` | 13 | NWICU v0.1.0 原始表 |
+| `SICDB_DIR` | `data/sicdb-1.0.8` | 13, 14 | SICdb v1.0.8 原始表 |
+| `HIRID_DIR` | `data/hirid-1.1.1` | 13, 14 | HiRID v1.1.1 parquet 表 |
+| `MIMIC_NOTE_DIR` | `data/mimic-iv-note-2.2/note` | 01 | MIMIC-IV-Note 影像报告 |
+| `HIDDEN_FLUID_DIR` | `data/precomputed/hidden_fluid` | 01 | 预抽取隐藏液体数据集 |
+| `CVP_BOLUS_DIR` | `data/precomputed/cvp_bolus` | 01 | 预抽取 CVP / 推注 / 升压药 / MAP-身高表 |
+| `WORK_DIR` | `work` | 01–15 | 中间 pickle 与缓存 |
+| `RESULTS_DIR` | `results` | 03–16 | 汇总 JSON（CSV 位于 `results/tables`） |
+| `FIGURE_DIR` | `figures` | 04, 06, 09, 15, 16 | 300 DPI 图件 |
+| `MANUSCRIPT_DIR` | `manuscript` | 05, 07, 10, 11, 12, 16 | 生成的 .docx 投稿文件与 .xlsx 审计表 |
 
 ## 快速运行
 

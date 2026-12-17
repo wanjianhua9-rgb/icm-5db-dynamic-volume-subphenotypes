@@ -21,10 +21,11 @@ from matplotlib.patches import FancyBboxPatch, Ellipse, PathPatch
 from matplotlib.path import Path
 from matplotlib.lines import Line2D
 from PIL import Image
+from _paths import FIGURE_DIR, RESULTS_DIR, TABLE_DIR, WORK_DIR
 
-OUT_DIR = "/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1"
-FIG_DIR = os.path.join(OUT_DIR, "figures")
-TAB_DIR = os.path.join(OUT_DIR, "tables")
+OUT_DIR = RESULTS_DIR
+FIG_DIR = FIGURE_DIR
+TAB_DIR = TABLE_DIR
 os.makedirs(FIG_DIR, exist_ok=True)
 
 with open(os.path.join(OUT_DIR, "master_results.json")) as f:
@@ -42,7 +43,7 @@ def load_4x4_matrices(csv_name):
         mrt[i, j] = float(r["Rate_pct"])
     return cnt, mrt
 
-TMP_DIR = "/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215"
+TMP_DIR = WORK_DIR
 pca_df = pd.read_csv(os.path.join(TMP_DIR, "mimic_pca_8000_sample.csv"))
 pca_df["subtype"] = "S" + pca_df["Subtype"].astype(str)
 

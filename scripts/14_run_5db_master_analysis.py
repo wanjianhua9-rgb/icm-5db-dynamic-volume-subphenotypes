@@ -22,15 +22,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from _paths import HIRID_DIR, RESULTS_DIR, SICDB_DIR, TABLE_DIR, WORK_DIR
 
-TMP_DIR = Path("/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215")
-CC_DIR = Path("/Volumes/万剑华硬盘/液体管理/output/选择投稿2 Dynamic_Volume_Subtypes_CC_v1")
-OUT_DIR = Path("/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_ICM_v2_5DB")
-TAB_DIR = OUT_DIR / "tables"
+TMP_DIR = WORK_DIR
+CC_DIR = RESULTS_DIR
+OUT_DIR = RESULTS_DIR
+TAB_DIR = TABLE_DIR
 TAB_DIR.mkdir(parents=True, exist_ok=True)
 
-SICDB_ROOT = Path("/Volumes/万剑华硬盘/数据库/SICdb数据库/salzburg-intensive-care-database-sicdb-a-freely-accessible-intensive-care-database-1.0.8/salzburg-intensive-care-database-sicdb-a-freely-accessible-intensive-care-database-1.0.8")
-HIRID_ROOT = Path("/Volumes/万剑华硬盘/数据库/HIRDI数据库/hirid-a-high-time-resolution-icu-dataset-1.1.1/hirid-a-high-time-resolution-icu-dataset-1.1.1")
+SICDB_ROOT = SICDB_DIR
+HIRID_ROOT = HIRID_DIR
 
 FEAT_NAMES = [
     "CVP", "Natriuretic_Peptide", "MAP", "Lactate", "Creatinine",

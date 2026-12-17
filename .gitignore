@@ -21,4 +21,10 @@ raw_data/
 *.duckdb
 *.sqlite
 *.db
-config/paths.yaml
+config/paths.env
+
+# Regenerable workspaces and generated documents
+work/
+tmp_cache/
+output/
+manuscript/

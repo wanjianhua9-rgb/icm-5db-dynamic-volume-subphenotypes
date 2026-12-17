@@ -1,10 +1,11 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from _paths import EICU_CRD_DIR, WORK_DIR
 
-TMP_DIR = Path('/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215')
+TMP_DIR = WORK_DIR
 TMP_DIR.mkdir(parents=True, exist_ok=True)
-E = Path('/Volumes/万剑华硬盘/数据库/项目20：公共数据库爬取/raw_data/eicu数据库/EICU 2.0数据')
+E = EICU_CRD_DIR
 
 
 def main():

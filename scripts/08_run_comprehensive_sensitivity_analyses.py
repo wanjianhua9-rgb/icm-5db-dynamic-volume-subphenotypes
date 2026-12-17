@@ -3,10 +3,11 @@ import math
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from _paths import RESULTS_DIR, TABLE_DIR, WORK_DIR
 
-TMP_DIR = Path('/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215')
-OUT_DIR = Path('/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1')
-TAB_DIR = OUT_DIR / 'tables'
+TMP_DIR = WORK_DIR
+OUT_DIR = RESULTS_DIR
+TAB_DIR = TABLE_DIR
 TAB_DIR.mkdir(parents=True, exist_ok=True)
 
 

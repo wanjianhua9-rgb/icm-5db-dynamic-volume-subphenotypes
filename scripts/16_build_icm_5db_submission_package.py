@@ -16,11 +16,12 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
+from _paths import FIGURE_DIR, MANUSCRIPT_DIR, RESULTS_DIR, TABLE_DIR
 
-CC_DIR = Path("/Volumes/万剑华硬盘/液体管理/output/选择投稿2 Dynamic_Volume_Subtypes_CC_v1")
-TAB_DIR = CC_DIR / "tables"
-ICM_DIR = Path("/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_ICM_v2_5DB")
-FIG_DIR = ICM_DIR / "figures"
+CC_DIR = RESULTS_DIR
+TAB_DIR = TABLE_DIR
+ICM_DIR = MANUSCRIPT_DIR
+FIG_DIR = FIGURE_DIR
 
 NAVY = RGBColor(0x1B, 0x4F, 0x72)
 DARK = RGBColor(0x22, 0x22, 0x22)
@@ -441,7 +442,7 @@ def build_icm_english_5db(m, s, m5):
         p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(6.7))
         add_body_en(doc, fcap, space_after=6, italic=True)
 
-    out_en = ICM_DIR / "01_Manuscript_Dynamic_Volume_Subtypes_ICM_5DB.docx"
+    out_en = MANUSCRIPT_DIR / "01_Manuscript_Dynamic_Volume_Subtypes_ICM_5DB.docx"
     doc.save(out_en)
     return {
         "path": str(out_en),
@@ -604,7 +605,7 @@ def build_icm_chinese_5db(m, s, m5, metrics):
         p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(6.7))
         add_body_zh(doc, fcap, space_after=6, italic=True)
 
-    out_zh = ICM_DIR / "01_手稿中文版_动态容量亚型与液体治疗异质性_ICM五库版.docx"
+    out_zh = MANUSCRIPT_DIR / "01_手稿中文版_动态容量亚型与液体治疗异质性_ICM五库版.docx"
     doc.save(out_zh)
     return str(out_zh)
 
@@ -628,7 +629,7 @@ def build_icm_cover_letter_5db(metrics):
     add_body_en(doc, "Thank you for considering our manuscript for Intensive Care Medicine. We look forward to your editorial evaluation.")
     add_body_en(doc, "Sincerely,\n\n[Corresponding Author Name, MD/PhD]\nOn behalf of all co-authors\n[Department of Critical Care Medicine]\n[Institution, City, Country]\n[Email Address]", space_after=4)
 
-    out_cl = ICM_DIR / "02_Cover_Letter_ICM_5DB.docx"
+    out_cl = MANUSCRIPT_DIR / "02_Cover_Letter_ICM_5DB.docx"
     doc.save(out_cl)
     return str(out_cl)
 
@@ -732,7 +733,7 @@ def build_icm_esm_5db(m, s, m5):
         fs = 6.8 if len(df.columns) >= 8 else 7.6
         style_three_line_table(tbl, list(df.columns), df.values.tolist(), font_size=fs, zh=False)
 
-    out_esm = ICM_DIR / "03_ESM_IntensiveCareMedicine_5DB.docx"
+    out_esm = MANUSCRIPT_DIR / "03_ESM_IntensiveCareMedicine_5DB.docx"
     doc.save(out_esm)
     return str(out_esm)
 
@@ -750,7 +751,7 @@ def verify_colloquialisms(docx_path, banned_terms):
 def main():
     m = json.loads((CC_DIR / "master_results.json").read_text())
     s = json.loads((CC_DIR / "sensitivity_results.json").read_text())
-    m5 = json.loads((ICM_DIR / "master_5db_results.json").read_text())
+    m5 = json.loads((RESULTS_DIR / "master_5db_results.json").read_text())
 
     metrics = build_icm_english_5db(m, s, m5)
     zh_path = build_icm_chinese_5db(m, s, m5, metrics)

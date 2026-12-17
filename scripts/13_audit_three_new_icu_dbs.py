@@ -18,11 +18,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from _paths import HIRID_DIR, NWICU_DIR, SICDB_DIR, WORK_DIR
 
-TMP_DIR = Path("/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215")
-NWICU_ROOT = Path("/Volumes/万剑华硬盘/数据库/northwestern-icu-nwicu-database-0.1.0/data")
-SICDB_ROOT = Path("/Volumes/万剑华硬盘/数据库/SICdb数据库/salzburg-intensive-care-database-sicdb-a-freely-accessible-intensive-care-database-1.0.8/salzburg-intensive-care-database-sicdb-a-freely-accessible-intensive-care-database-1.0.8")
-HIRID_ROOT = Path("/Volumes/万剑华硬盘/数据库/HIRDI数据库/hirid-a-high-time-resolution-icu-dataset-1.1.1/hirid-a-high-time-resolution-icu-dataset-1.1.1")
+TMP_DIR = WORK_DIR
+NWICU_ROOT = NWICU_DIR
+SICDB_ROOT = SICDB_DIR
+HIRID_ROOT = HIRID_DIR
 
 FEAT_NAMES = [
     "CVP", "Natriuretic_Peptide", "MAP", "Lactate", "Creatinine",

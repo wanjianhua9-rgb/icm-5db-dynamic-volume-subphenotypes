@@ -11,12 +11,12 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls
+from _paths import EICU_CRD_DIR, FIGURE_DIR, MANUSCRIPT_DIR, MIMIC_IV_DIR, RESULTS_DIR, TABLE_DIR, WORK_DIR
 
-OUT_DIR = Path('/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1')
-FIG_DIR = OUT_DIR / 'figures'
-TAB_DIR = OUT_DIR / 'tables'
-SRC_TMP = Path('/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215')
-REPO_DIR = OUT_DIR / 'github_repo_dynamic_volume_subtypes'
+OUT_DIR = RESULTS_DIR
+FIG_DIR = FIGURE_DIR
+TAB_DIR = TABLE_DIR
+REPO_DIR = MANUSCRIPT_DIR / 'code_package'
 
 NAVY = RGBColor(0x1B, 0x4F, 0x72)
 DARK = RGBColor(0x22, 0x22, 0x22)
@@ -377,7 +377,7 @@ def build_main_manuscript(m, s):
         p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(6.7))
         add_body_p(doc, fcap, space_after=6, italic=True)
 
-    out_docx = OUT_DIR / '01_Manuscript_Dynamic_Volume_Subtypes_CriticalCare.docx'
+    out_docx = MANUSCRIPT_DIR / '01_Manuscript_Dynamic_Volume_Subtypes_CriticalCare.docx'
     doc.save(out_docx)
     print(f"Saved upgraded Critical Care manuscript (4 Figs + 2 Tables = 6 display items, 42 refs): {out_docx}")
 
@@ -399,7 +399,7 @@ def build_cover_letter():
     add_body_p(doc, 'This manuscript is original, has not been published previously, and is not under consideration elsewhere. The main text adheres strictly to Critical Care formatting (6 main display items: 2 Tables and 4 Multi-Panel Figures, 42 references, Graphical Abstract, Electronic Supplementary Material [Figures S1–S4, Tables S1–S15], and TRIPOD+AI/STROBE checklists). All reproducible analysis scripts will be made openly available upon publication.')
     add_body_p(doc, 'Thank you for considering our manuscript. We look forward to your editorial evaluation.')
     add_body_p(doc, 'Sincerely,\n\n[Corresponding Author Name, MD/PhD]\nOn behalf of all co-authors\n[Department of Critical Care Medicine]\n[Institution, City, Country]\n[Email Address]', space_after=4)
-    out_cl = OUT_DIR / '02_Cover_Letter_CriticalCare.docx'
+    out_cl = MANUSCRIPT_DIR / '02_Cover_Letter_CriticalCare.docx'
     doc.save(out_cl)
     print(f"Saved upgraded Cover Letter: {out_cl}")
 
@@ -455,7 +455,7 @@ def build_supplementary_material():
         fs = 6.8 if len(df.columns) >= 8 else 7.6
         style_three_line_table(tbl, list(df.columns), df.values.tolist(), font_size=fs)
 
-    out_supp = OUT_DIR / '03_Additional_File_1_Supplementary_Material.docx'
+    out_supp = MANUSCRIPT_DIR / '03_Additional_File_1_Supplementary_Material.docx'
     doc.save(out_supp)
     print(f"Saved upgraded Additional File 1 Supplementary Material (FigS1–S4, TableS1–S15): {out_supp}")
 
@@ -484,7 +484,7 @@ def build_checklists():
     ]
     tbl = doc.add_table(rows=1, cols=4)
     style_three_line_table(tbl, headers, rows, font_size=8.3)
-    out_chk = OUT_DIR / '04_TRIPOD_AI_and_STROBE_Checklist.docx'
+    out_chk = MANUSCRIPT_DIR / '04_TRIPOD_AI_and_STROBE_Checklist.docx'
     doc.save(out_chk)
     print(f"Saved upgraded TRIPOD+AI & STROBE Checklist: {out_chk}")
 
@@ -549,13 +549,13 @@ def build_excel_workbook():
             ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 3, 12), 42)
         ws.freeze_panes = 'A2'
 
-    out_xlsx = OUT_DIR / 'Complete_Audit_Tables_DualDB.xlsx'
+    out_xlsx = MANUSCRIPT_DIR / 'Complete_Audit_Tables_DualDB.xlsx'
     wb.save(out_xlsx)
     print(f"Saved upgraded Excel workbook ({len(wb.sheetnames)} sheets): {out_xlsx}")
 
 
 def update_chinese_report():
-    md_path = OUT_DIR / '00_完整双库分析报告_中文详版.md'
+    md_path = MANUSCRIPT_DIR / '00_完整双库分析报告_中文详版.md'
     if not md_path.exists():
         return
     txt = md_path.read_text(encoding='utf-8')
@@ -604,17 +604,13 @@ def build_github_repo():
         ('09_generate_top_journal_figures.py', '05_generate_top_journal_figures.py'),
         ('10_sync_full_submission_v2.py', '06_build_submission_package.py'),
     ]
+    shutil.copy2(Path(__file__).resolve().parent / '_paths.py',
+                 REPO_DIR / 'src' / '_paths.py')
     for src_name, dst_name in script_map:
-        src_p = SRC_TMP / src_name
+        src_p = Path(__file__).resolve().parent / src_name
         if src_p.exists():
-            txt = src_p.read_text(encoding='utf-8')
-            txt = txt.replace("'/Volumes/万剑华硬盘/数据库/项目20：公共数据库爬取/raw_data/mimiciv-3.1'", "os.environ.get('MIMIC_IV_DIR', './data/mimic-iv-3.1')")
-            txt = txt.replace("'/Volumes/万剑华硬盘/数据库/项目20：公共数据库爬取/raw_data/eicu数据库/EICU 2.0数据'", "os.environ.get('EICU_CRD_DIR', './data/eicu-crd-2.0')")
-            txt = txt.replace("'/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1'", "os.environ.get('OUTPUT_DIR', './output')")
-            txt = txt.replace("'/Volumes/万剑华硬盘/液体管理/tmp/Dynamic_Volume_Subtypes_DualDB_20261215'", "os.environ.get('WORK_DIR', './work')")
-            if 'import os' not in txt:
-                txt = 'import os\n' + txt
-            (REPO_DIR / 'src' / dst_name).write_text(txt, encoding='utf-8')
+            (REPO_DIR / 'src' / dst_name).write_text(
+                src_p.read_text(encoding='utf-8'), encoding='utf-8')
 
     for jname in ['master_results.json', 'sensitivity_results.json']:
         jp = OUT_DIR / jname

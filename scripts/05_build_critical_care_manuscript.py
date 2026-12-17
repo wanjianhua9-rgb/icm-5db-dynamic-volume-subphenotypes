@@ -7,10 +7,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from _paths import FIGURE_DIR, MANUSCRIPT_DIR, RESULTS_DIR, TABLE_DIR
 
-OUT_DIR = Path('/Volumes/万剑华硬盘/液体管理/output/Dynamic_Volume_Subtypes_CC_v1')
-TAB_DIR = OUT_DIR / 'tables'
-FIG_DIR = OUT_DIR / 'figures'
+OUT_DIR = RESULTS_DIR
+TAB_DIR = TABLE_DIR
+FIG_DIR = FIGURE_DIR
 
 
 def set_cell_shading(cell, fill_hex):
@@ -214,7 +215,7 @@ def main():
         bold_prefix="Limitations: "
     )
 
-    docx_path = OUT_DIR / '01_Manuscript_Dynamic_Volume_Subtypes_CriticalCare.docx'
+    docx_path = MANUSCRIPT_DIR / '01_Manuscript_Dynamic_Volume_Subtypes_CriticalCare.docx'
     doc.save(docx_path)
     print(f"Saved publication-grade Word manuscript: {docx_path}")
 

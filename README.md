@@ -42,12 +42,13 @@ github_repo_icm_5db_dynamic_volume_subphenotypes/
 ├── environment.yml                            # Conda reproducible environment
 ├── run_pipeline.sh                            # End-to-end pipeline launcher (--stage extract|analysis|figures|manuscript|all)
 ├── config/
-│   └── paths.example.yaml                     # Local PhysioNet dataset path template
+│   └── paths.example.env                      # Environment-variable template for local data paths
 ├── docs/
 │   └── DATA_DICTIONARY.md                     # 10-indicator harmonization & EU/US unit conversions
 ├── models/
 │   └── mimic_derivation_centroids_z.json      # Fixed MIMIC-IV K=4 derivation centroids & external cosine alignment
 ├── scripts/                                   # Complete 01-16 reproducible pipeline
+│   ├── _paths.py                              # Single source of truth for every input/output directory (env-var driven)
 │   ├── 01_extract_mimic_full.py               # MIMIC-IV v3.1 cohort & Day-1/Day-2/bolus/outcome extraction
 │   ├── 02_extract_eicu_full.py                # eICU-CRD v2.0 cohort & Day-1/Day-2/APACHE/outcome extraction
 │   ├── 03_run_full_dualdb_analysis.py         # Exact marginalized EM-GMM derivation, eICU zero-refit, trajectories, HTE, boluses
@@ -72,6 +73,8 @@ github_repo_icm_5db_dynamic_volume_subphenotypes/
 └── figures/                                   # High-resolution 300 DPI main (Fig1-4) and ESM (FigS1-4) figures
 ```
 
+`manuscript/` (generated Cover Letters, ESM and .xlsx audit tables) and `work/` (intermediate pickles) are created at run time and are git-ignored.
+
 ## Quick Start & Reproducibility
 
 ### 1. Environment Setup
@@ -92,7 +95,30 @@ No patient-level records are included in this repository. Researchers must obtai
 - **SICdb v1.0.8** (`doi:10.1007/s00134-023-07046-3`)
 - **HiRID v1.1.1** (`doi:10.1038/s41591-020-0789-4`)
 
-Copy `config/paths.example.yaml` to `config/paths.yaml` and update your local database paths (or edit the path constants at the top of `scripts/01`, `02`, `13`, `14`). See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) for cross-database unit harmonization rules.
+Every file location is resolved by `scripts/_paths.py` from environment variables, with repository-relative defaults, so **no source file has to be edited** before running. Copy the template, point it at your datasets, and export it:
+
+```bash
+cp config/paths.example.env config/paths.env
+# edit the five PhysioNet paths (and the two pre-extracted input directories)
+set -a; source config/paths.env; set +a
+```
+
+| Variable | Default | Used by | Contents |
+| :--- | :--- | :--- | :--- |
+| `MIMIC_IV_DIR` | `data/mimiciv-3.1` | 01 | MIMIC-IV v3.1 `hosp/` and `icu/` tables |
+| `EICU_CRD_DIR` | `data/eicu-crd-2.0` | 02 | eICU-CRD v2.0 `.csv.gz` tables |
+| `NWICU_DIR` | `data/nwicu-0.1.0` | 13 | NWICU v0.1.0 tables |
+| `SICDB_DIR` | `data/sicdb-1.0.8` | 13, 14 | SICdb v1.0.8 tables |
+| `HIRID_DIR` | `data/hirid-1.1.1` | 13, 14 | HiRID v1.1.1 parquet tables |
+| `MIMIC_NOTE_DIR` | `data/mimic-iv-note-2.2/note` | 01 | MIMIC-IV-Note radiology reports |
+| `HIDDEN_FLUID_DIR` | `data/precomputed/hidden_fluid` | 01 | Pre-extracted hidden-fluid dataset (`analysis_dataset.csv`) |
+| `CVP_BOLUS_DIR` | `data/precomputed/cvp_bolus` | 01 | Pre-extracted CVP / bolus / vasopressor / MAP-height tables |
+| `WORK_DIR` | `work` | 01–15 | Intermediate pickles and caches |
+| `RESULTS_DIR` | `results` | 03–16 | Aggregate JSON results (`results/tables` for CSVs) |
+| `FIGURE_DIR` | `figures` | 04, 06, 09, 15, 16 | 300 DPI PNG/PDF/TIFF figures |
+| `MANUSCRIPT_DIR` | `manuscript` | 05, 07, 10, 11, 12, 16 | Generated .docx submission documents and .xlsx audit tables |
+
+Two of the inputs are **pre-extracted intermediates** rather than raw PhysioNet tables: script 01 reads `HIDDEN_FLUID_DIR/analysis_dataset.csv` and the four CVP/bolus workbooks in `CVP_BOLUS_DIR` (produced by the companion hidden-fluid extraction pipeline), then pulls the raw MIMIC-IV and MIMIC-IV-Note tables itself. See [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) for cross-database unit harmonization rules.
 
 ### 3. Running the Five-Database ICM Pipeline
 
@@ -112,6 +138,8 @@ bash run_pipeline.sh --stage manuscript  # Script 16 (includes automated ICM wor
 - Reported in strict accordance with **TRIPOD+AI** (Collins et al., *BMJ* 2024), **STROBE**, and the **PATH Statement** (Kent et al., *Ann Intern Med* 2020).
 - All random seeds are fixed for deterministic EM-GMM initialization, bootstrap ARI resampling, and overlap-weighting variance estimation.
 - Zero patient-level data, protected health information (PHI), or raw PhysioNet tables are committed to version control.
+- The statistics are self-contained: the marginalized EM-GMM, overlap weighting, E-values and DerSimonian–Laird meta-analysis are implemented directly on `numpy`/`pandas`, so no `scipy`, `scikit-learn` or `statsmodels` is required.
+- Verified end-to-end on the committed `results/` tree: script `15` regenerates Figs. 1–3 from `results/*.json` and `results/tables/`, and script `16` rebuilds all four ICM documents with identical compliance counts (abstract 240 words, main text 2,786 words, 33 references, 5 display items).
 
 ## License
 
